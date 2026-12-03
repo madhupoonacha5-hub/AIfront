@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AiFront · Unified Inbox (Phase 1)</title>
+<title>AiFront · Omnichannel Workspace</title>
 <style>
 :root{--ob:#0d0f1e;--ob2:#171a2e;--bg:#f6f5f2;--card:#fff;--ink:#151a2b;--mut:#6a7089;--line:#e4e2dc;--ac:#5b5bf0;--ac2:#8b5cf6;--acs:#eceaff;--ok:#12805c;--oks:#dff3ea;--wa:#a35d00;--was:#fdf0d5;--bad:#c4372c;--bads:#fbe3df;--grad:linear-gradient(135deg,#5b5bf0,#8b5cf6)}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1120;--card:#171a2e;--ink:#eceefb;--mut:#9aa0bd;--line:#2a2e48;--acs:#27255a;--ok:#4cd3a0;--oks:#12392f;--wa:#f0b250;--was:#3d2f10;--bad:#ff8a7a;--bads:#43201c}}
@@ -30,17 +30,82 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;display:none;gap:12px;z-index:10}.toast.on{display:flex}.toast button{background:none;border:0;color:#a9a5ff;font-weight:650}
 .bk{display:none}button.pill{border:0;cursor:pointer}@media(max-width:1100px){.wk{grid-template-columns:320px 1fr}.dr{display:none}}@media(max-width:760px){.app{grid-template-columns:1fr}.sb{display:none}.wk{grid-template-columns:1fr}.th{display:none}.app.sel .q{display:none}.app.sel .th{display:flex}.bk{display:inline-block}}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#mobileNav{display:none}
+#unread{border-radius:1em;padding:1px 6px;background:#a99cff;color:#15132f;font-weight:750;margin-left:auto}
+.col #unread{position:absolute;right:1px;top:0}.nv{position:relative}
+.history{background:var(--card);border-top:1px solid var(--line);padding:8px 16px;max-height:40%;overflow:auto}
+.history summary,.guides summary{cursor:pointer;font-weight:600}.history ol{list-style:none;margin:8px 0;padding:0}.history li{border-top:1px solid var(--line);padding:7px 0}.history li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.history small{color:var(--mut)}.history button,.receipt button{border:0;background:transparent;color:var(--ac);font-weight:650;text-decoration:underline}
+#widget{overflow:auto;padding:clamp(12px,3vw,42px);flex:1}
+.simbar,.store,.receipt{max-width:1120px;margin-inline:auto}
+.simbar,.receipt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.simbar{margin-bottom:14px}.simbar label{font-weight:650}.simbar span,.receipt{font-size:13px;color:var(--mut)}
+.simbar select,#mobileNav{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px}
+.store{color:#193e37;background:#f4f5eb;border:1px solid #c6d3c7;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #193e3709}
+.storehead{border-bottom:1px solid #c6d3c7;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px clamp(16px,3vw,38px)}.storehead b{font-size:21px;letter-spacing:-.06em;display:flex;align-items:center;gap:9px}.storehead i{font:italic bold 18px Georgia,serif;background:#204b41;color:white;border-radius:7px;padding:2px 7px}.storehead span{font-size:12px}
+.storebody{display:grid;grid-template-columns:minmax(180px,1fr) minmax(240px,340px);gap:24px;padding:clamp(18px,3vw,38px);min-height:440px;background:radial-gradient(ellipse at 86% 10%,#d6e5d0,transparent 53%)}
+.guides h1{font:normal clamp(36px,4.2vw,68px)/1 Georgia,serif;letter-spacing:-.055em;margin:14px 0 12px}.guides>p{margin-bottom:32px}.guides details{border-top:1px solid #b9caba;padding:12px 0}.guides details p{max-width:50ch}
+.widgetdock{align-self:end;display:grid;justify-items:end;gap:12px}
+.launcher,.panelhead{background:#204b41;color:white}.launcher{display:flex;align-items:center;gap:9px;border:0;border-radius:28px;box-shadow:0 3px 12px #204b412b;padding:11px 17px;font-weight:650}
+#contactPanel{width:100%;color:var(--ink);background:var(--card);border-radius:15px;border:1px solid #adc2b5;box-shadow:0 12px 28px #204b4117;overflow:hidden}.widgetdock:has(#contactPanel:not([hidden])){justify-items:stretch}.widgetdock .launcher{justify-self:end}
+.panelhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}.panelhead h2{margin:0;font-size:20px}.panelhead button{border:0;color:inherit;background:transparent;font-size:22px}
+.channelTabs{display:flex;flex-wrap:wrap;gap:5px;padding:12px 14px 0}.channelTabs button{font-size:12px}
+#contactForm{display:grid;gap:12px;padding:14px}#contactForm label{display:grid;gap:4px;font-size:13px;font-weight:600}#contactForm textarea,#contactForm select,#subject{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px;resize:vertical}#contactForm #consentLabel{display:flex;gap:8px;align-items:flex-start;background:var(--was);color:var(--wa);padding:9px;border-radius:8px}#voiceConsent{flex:none}
+.receipt{min-height:44px}.m{overflow-wrap:anywhere}
+@media(max-width:930px){.storebody{grid-template-columns:1fr}.widgetdock{width:min(100%,380px);justify-self:end}.storebody{min-height:0}}
+@media(max-width:760px){#mobileNav{display:block;max-width:46vw}.top{flex-wrap:wrap;gap:5px}.top #ttl{display:none}.top .btn,.top #clk{font-size:11px}.guides h1{font-size:36px}.storehead{padding:12px}.storebody{gap:12px}.guides>p{margin-bottom:14px}}
 </style></head><body>
 <div class="app" id="app"><nav class="sb" aria-label="Main"><div class="br"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="28" height="28" rx="8" fill="url(#g)"/><path d="M14 6l7 15h-4l-3-7-3 7H7z" fill="#fff"/><circle cx="14" cy="21.5" r="1.6" fill="#fff"/></svg><span>AiFront</span></div><div class="tag">Sovereign intelligence at the point of inquiry</div>
-<button class="nv" data-v="onboard"><i>✦</i><span>AI Onboarding Studio</span></button><button class="nv" data-v="inbox" aria-current="page"><i>▤</i><span>Unified Inbox</span></button><button class="nv" data-v="brain"><i>◈</i><span>Knowledge &amp; Routing</span></button><button class="nv" data-v="widget"><i>◔</i><span>Embed Widget Simulator</span></button><div style="flex:1"></div><button class="nv" id="cl"><i>⇤</i><span>Collapse</span></button></nav>
-<div class="main"><div class="top"><button class="btn bk" id="bk">‹ Back</button><b id="ttl">Unified Inbox</b><span class="sp"></span><span class="pill n" id="clk"></span><button class="btn" id="sp" title="Speed up the business clock">Clock 1×</button><button class="btn" id="kb">Command palette ⌘K</button></div>
+<button class="nv" data-v="onboard"><i>✦</i><span>AI Onboarding Studio</span></button><button class="nv" data-v="inbox" aria-label="Unified Inbox" aria-current="page"><i>▤</i><span>Unified Inbox</span><small id="unread" hidden></small></button><button class="nv" data-v="brain"><i>◈</i><span>Knowledge &amp; Routing</span></button><button class="nv" data-v="widget"><i>◔</i><span>Embed Widget Simulator</span></button><div style="flex:1"></div><button class="nv" id="cl"><i>⇤</i><span>Collapse</span></button></nav>
+<div class="main"><div class="top"><button class="btn bk" id="bk">‹ Back</button><select id="mobileNav" aria-label="Workspace view"><option value="inbox">Unified Inbox</option><option value="widget">Widget Simulator</option><option value="onboard">Onboarding Studio</option><option value="brain">Knowledge &amp; Routing</option></select><b id="ttl">Unified Inbox</b><span class="sp"></span><span class="pill n" id="clk"></span><button class="btn" id="sp" title="Speed up the business clock">Clock 1×</button><button class="btn" id="resetDemo">Reset demo data</button><button class="btn" id="kb">Command palette ⌘K</button></div>
 <div id="inbox" class="wk"><section class="pane q" aria-label="Queue"><div class="qh"><input id="se" placeholder="Search tickets, customers, tags  ( / )" aria-label="Search"><div class="chips" id="ch"></div><div class="chips" id="vw"></div></div><div class="bulk" id="bu" hidden></div><div class="ql" id="ql"></div></section><section class="pane th" id="th" aria-label="Conversation"></section><aside class="pane dr" id="dr" aria-label="Details"></aside></div>
+<section id="widget" hidden aria-label="Embed Widget Simulator">
+  <div class="simbar"><label for="visitor">Preview as</label><select id="visitor"></select><span id="visitorEmail"></span></div>
+  <div class="store">
+    <header class="storehead"><b><i aria-hidden="true">N</i> Northline</b><span>Customer help center</span></header>
+    <div class="storebody">
+      <div class="guides"><h1>How can we help?</h1><p>Find help with your Northline workspace.</p>
+        <details><summary>Getting started</summary><p>Invite your team from Workspace settings, then assign a role to each member.</p></details>
+        <details><summary>Billing &amp; invoices</summary><p>Open Billing in your account to view your plan, download invoices, or update a payment method.</p></details>
+        <details><summary>Account access</summary><p>Request a password reset from the sign-in page. Contact support if your reset link has expired.</p></details>
+      </div>
+      <div class="widgetdock">
+        <section id="contactPanel" aria-label="Contact Northline support" hidden>
+          <div class="panelhead"><div><small>Northline</small><h2>Contact support</h2></div><button type="button" id="dismissWidget" aria-label="Close support panel">×</button></div>
+          <div class="channelTabs" aria-label="Contact channel" role="group"></div>
+          <form id="contactForm">
+            <label id="providerLabel" hidden>Shared channel<select id="provider"><option>Slack</option><option>Teams</option></select></label>
+            <label id="subjectLabel" hidden>Subject<input id="subject" maxlength="100" placeholder="What is your email about?"></label>
+            <label><span id="bodyLabel">Your message</span><textarea id="inboundText" required maxlength="4000" rows="4"></textarea></label>
+            <label id="consentLabel" hidden><input type="checkbox" id="voiceConsent"> I have consent to share this simulated call transcript with support.</label>
+            <button class="btn p" id="submitContact">Send chat</button>
+          </form>
+        </section>
+        <button class="launcher" id="launcher" aria-controls="contactPanel" aria-expanded="false"><span aria-hidden="true">✦</span> Contact support</button>
+      </div>
+    </div>
+  </div>
+  <div class="receipt" aria-live="polite" id="receipt">Choose a customer and open Contact support to start.</div>
+</section>
 <div id="soon" class="mt" hidden></div></div></div>
 <div class="ov" id="ov"><div class="pal"><input id="pi" placeholder="Type a command" aria-label="Command"><div id="pl"></div></div></div><div class="toast" id="ts"><span id="tm"></span><button id="tu">Undo</button></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const AG=['Unassigned','Priya','Mark','Dana','Luis'],ME='Priya',SLA={urgent:60,high:240,normal:480,low:1440},STS=['new','open','pending','on-hold','solved'],PAUSE=['pending','on-hold','solved'],CI={chat:'💬',email:'✉',phone:'☎'};
-const CU=[['Ava Brooks','Northwind','Pro','London'],['Liam Chen','Contoso','Business','Singapore'],['Sofia Rossi','Fabrikam','Pro','Milan'],['Noah Patel','Globex','Enterprise','Bengaluru'],['Mia Johnson','Initech','Starter','Austin'],['Ethan Garcia','Umbrella','Pro','Madrid'],['Olivia Kim','Hooli','Business','Seoul'],['Lucas Meyer','Acme','Starter','Berlin'],['Zoe Martin','Stark Labs','Enterprise','Toronto'],['Omar Haddad','Wayne Co','Pro','Dubai'],['Emma Novak','Pied Piper','Business','Prague'],['Diego Silva','Soylent','Starter','São Paulo']];
+const AG=['Unassigned','Priya','Mark','Dana','Luis'],ME='Priya',SLA={urgent:60,high:240,normal:480,low:1440},STS=['new','open','pending','on-hold','solved'],PAUSE=['pending','on-hold','solved'],CI={chat:'💬',email:'✉',phone:'☎',shared:'#'};
+const CU=[
+  {id:'cust_0', name:'Ava Brooks', email:'ava@northwind.example', company:'Northwind', plan:'Pro', city:'London', priorContacts:0},
+  {id:'cust_1', name:'Liam Chen', email:'liam@contoso.example', company:'Contoso', plan:'Business', city:'Singapore', priorContacts:0},
+  {id:'cust_2', name:'Sofia Rossi', email:'sofia@fabrikam.example', company:'Fabrikam', plan:'Pro', city:'Milan', priorContacts:0},
+  {id:'cust_3', name:'Noah Patel', email:'noah@globex.example', company:'Globex', plan:'Enterprise', city:'Bengaluru', priorContacts:0},
+  {id:'cust_4', name:'Mia Johnson', email:'mia@initech.example', company:'Initech', plan:'Starter', city:'Austin', priorContacts:0},
+  {id:'cust_5', name:'Ethan Garcia', email:'ethan@umbrella.example', company:'Umbrella', plan:'Pro', city:'Madrid', priorContacts:0},
+  {id:'cust_6', name:'Olivia Kim', email:'olivia@hooli.example', company:'Hooli', plan:'Business', city:'Seoul', priorContacts:1},
+  {id:'cust_7', name:'Lucas Meyer', email:'lucas@acme.example', company:'Acme', plan:'Starter', city:'Berlin', priorContacts:0},
+  {id:'cust_8', name:'Zoe Martin', email:'zoe@starklabs.example', company:'Stark Labs', plan:'Enterprise', city:'Toronto', priorContacts:0},
+  {id:'cust_9', name:'Omar Haddad', email:'omar@wayneco.example', company:'Wayne Co', plan:'Pro', city:'Dubai', priorContacts:0},
+  {id:'cust_10', name:'Emma Novak', email:'emma@piedpiper.example', company:'Pied Piper', plan:'Business', city:'Prague', priorContacts:0},
+  {id:'cust_11', name:'Diego Silva', email:'diego@soylent.example', company:'Soylent', plan:'Starter', city:'São Paulo', priorContacts:0}
+];
+const profiles = new Map(CU.map(c => [c.id, c]));
+const profile = ticket => profiles.get(ticket.customerId);
 const T=[['Refund request: duplicate charge','I was charged twice for my annual plan this month. Please refund the extra $480 today.','email','high',['billing','refund'],'refund'],
 ['Checkout page crashes on mobile','Every time I tap Pay the app freezes and I lose my cart. This is the third time!! Fix this now.','chat','urgent',['bug','mobile'],'angry'],
 ['Update billing card','Please update my card. New card is 4242 4242 4242 4242, exp 09/28.','email','normal',['billing'],'pii'],
@@ -80,55 +145,211 @@ const T=[['Refund request: duplicate charge','I was charged twice for my annual 
 const ST0=['new','open','open','pending','on-hold','solved'];
 function seed(){return Array.from({length:36},(_,i)=>{const t=T[i%T.length],c=CU[(i*5+1)%12],p=t[3],sp=SLA[p],k=t[5]||'',x=t[6];let st=ST0[(i+(i/6|0))%6];if(i<2)st='open';
 let rem=Math.round(sp*(.15+((i*37)%85)/100));if(i%7===3)rem-=sp;if(i===1)rem=12;if(i===0)rem=95;
-const ago=15+i*23,m=[{k:'c',w:c[0],x:x?x.tr.join('\n'):t[1],t:ago}];if(st==='pending'||st==='solved')m.push({k:'a',w:AG[1+i%4],x:'Thanks for reaching out. I am looking into this and will update you shortly.',t:ago-6});if(i%4===0)m.push({k:'n',w:AG[1+i%4],x:'Checked account history. Customer is on the '+c[2]+' plan.',t:ago-9});
-return{id:1000+i,c,subj:t[0],ch:t[2],pr:p,tags:t[4].slice(),st,as:st==='new'?'Unassigned':AG[i%5],rem,k,x,hist:i===1?4:i%5===0?3:i%3,view:i%9===2?'Mark':'',m,sent:k==='angry'?'negative':x?x.s:'neutral',sel:0}})}
+const ago=15+i*23,m=[{k:'c',w:c.name,x:x?x.tr.join('\n'):t[1],t:ago}];if(st==='pending'||st==='solved')m.push({k:'a',w:AG[1+i%4],x:'Thanks for reaching out. I am looking into this and will update you shortly.',t:ago-6});if(i%4===0)m.push({k:'n',w:AG[1+i%4],x:'Checked account history. Customer is on the '+c.plan+' plan.',t:ago-9});
+m.forEach(z => z.at = Date.now() - z.t * 60000);
+return{id:1000+i,customerId:c.id,subj:t[0],ch:t[2],pr:p,tags:t[4].slice(),st,as:st==='new'?'Unassigned':AG[i%5],rem,k,x,view:i%9===2?'Mark':'',m,sent:k==='angry'?'negative':x?x.s:'neutral',sel:0}})}
 let spd=1,D=seed(),sel=null,chn='all',vw='open',q='',chk=new Set(),clock=630,after=0,undo=null,pi=0,cmds=[];
 const VIEWS=[['open','All open'],['mine','Mine'],['un','Unassigned'],['risk','At risk'],['urgent','Urgent'],['solved','Solved']];
 const fmt=m=>{const a=Math.abs(m),h=Math.floor(a/60);return(m<0?'Breached ':'')+(h?h+'h ':'')+a%60+'m'};
 const slaC=t=>PAUSE.includes(t.st)?'pause':t.rem<0?'bad':t.rem<60?'warn':'';const slaT=t=>t.st==='solved'?(t.rem<0?'Missed':'Met'):PAUSE.includes(t.st)?'Paused':fmt(t.rem);
 const ago=m=>m>=60?Math.floor(m/60)+'h ago':m+'m ago';const mask=s=>s.replace(/\b(?:\d[ -]?){13,16}\b/g,m=>'•••• '+m.replace(/\D/g,'').slice(-4));const pii=t=>t.m.some(z=>/\b(?:\d[ -]?){13,16}\b/.test(z.x));
-function list(){const s=q.toLowerCase();return D.filter(t=>(chn==='all'||t.ch===chn)&&(vw==='solved'?t.st==='solved':t.st!=='solved')&&(vw!=='mine'||t.as===ME)&&(vw!=='un'||t.as==='Unassigned')&&(vw!=='risk'||(!PAUSE.includes(t.st)&&t.rem<60))&&(vw!=='urgent'||t.pr==='urgent')&&(!s||(t.subj+t.c[0]+t.c[1]+t.tags.join(' ')+t.m.map(z=>mask(z.x)).join(' ')).toLowerCase().includes(s))).sort((a,b)=>(PAUSE.includes(a.st)-PAUSE.includes(b.st))||a.rem-b.rem)}
-function rq(){const L=list();$('ch').innerHTML=['all','chat','email','phone'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${chn===c}">${c==='all'?'All':CI[c]+' '+c[0].toUpperCase()+c.slice(1)}</button>`).join('');
+function list(){const s=q.toLowerCase();return D.filter(t=>(chn==='all'||t.ch===chn)&&(vw==='solved'?t.st==='solved':t.st!=='solved')&&(vw!=='mine'||t.as===ME)&&(vw!=='un'||t.as==='Unassigned')&&(vw!=='risk'||(!PAUSE.includes(t.st)&&t.rem<60))&&(vw!=='urgent'||t.pr==='urgent')&&(!s||(t.subj+profile(t).email+profile(t).name+profile(t).company+t.tags.join(' ')+t.m.map(z=>mask(z.x)).join(' ')).toLowerCase().includes(s))).sort((a,b)=>(PAUSE.includes(a.st)-PAUSE.includes(b.st))||(Number(!!b.unread)-Number(!!a.unread))||a.rem-b.rem)}
+function rq(){const L=list();$('ch').innerHTML=['all','chat','email','phone','shared'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${chn===c}">${c==='all'?'All':CI[c]+' '+c[0].toUpperCase()+c.slice(1)}</button>`).join('');
 const cnt=v=>{const o=vw;vw=v;const n=list().length;vw=o;return n};$('vw').innerHTML=VIEWS.map(v=>`<button class="chip" data-w="${v[0]}" aria-pressed="${vw===v[0]}">${v[1]} <span style="opacity:.7">${cnt(v[0])}</span></button>`).join('');
-$('ql').innerHTML=L.length?L.map(t=>`<div class="row ${t.id===sel?'sel':''}" data-id="${t.id}" tabindex="0"><input type="checkbox" aria-label="Select ticket" ${chk.has(t.id)?'checked':''}><div class="rm"><div class="r1"><b>${esc(t.c[0])}</b><span class="sla ${slaC(t)}" data-s="${t.id}">${slaT(t)}</span></div><div class="r2">${esc(t.subj)}</div><div class="r3"><span class="pill n">${CI[t.ch]} ${t.ch}</span><span class="pill ${t.st==='solved'?'ok':t.st==='new'?'':'n'}">${t.st}</span><span class="dot" style="background:${{urgent:'#c4372c',high:'#e08a00',normal:'#8b5cf6',low:'#9aa0bd'}[t.pr]}" title="${t.pr}"></span>${t.ch==='phone'?`<span class="pill n">${t.x.d} <span class="wv">${[5,9,6,11,4,8].map(h=>`<b style="height:${h}px"></b>`).join('')}</span></span>`:''}${t.sent==='negative'?'<span class="pill bad">negative</span>':''}</div></div></div>`).join(''):'<p style="padding:20px;color:var(--mut)">No tickets match this view.</p>';
+$('ql').innerHTML=L.length?L.map(t=>`<div class="row ${t.id===sel?'sel':''}" data-id="${t.id}" tabindex="0"><input type="checkbox" aria-label="Select ticket" ${chk.has(t.id)?'checked':''}><div class="rm"><div class="r1"><b>${esc(profile(t).name)}</b><span class="sla ${slaC(t)}" data-s="${t.id}">${slaT(t)}</span></div><div class="r2">${esc(mask(t.subj))}</div><div class="r3">${t.unread?'<span class="pill">New</span>':''}<span class="pill n">${CI[t.ch]} ${channelName(t)}</span><span class="pill ${t.st==='solved'?'ok':t.st==='new'?'':'n'}">${t.st}</span><span class="dot" style="background:${{urgent:'#c4372c',high:'#e08a00',normal:'#8b5cf6',low:'#9aa0bd'}[t.pr]}" title="${t.pr}"></span>${t.ch==='phone'&&t.x?`<span class="pill n">${esc(t.x.d)} <span class="wv">${[5,9,6,11,4,8].map(h=>`<b style="height:${h}px"></b>`).join('')}</span></span>`:''}${t.sent==='negative'?'<span class="pill bad">negative</span>':''}</div></div></div>`).join(''):'<p style="padding:20px;color:var(--mut)">No tickets match this view.</p>';
 const n=chk.size;$('bu').hidden=!n;$('bu').innerHTML=n?`<b>${n} selected</b><select id="ba" aria-label="Assign"><option value="">Assign…</option>${AG.slice(1).map(a=>`<option>${a}</option>`)}</select><select id="bs" aria-label="Status"><option value="">Status…</option>${STS.map(a=>`<option>${a}</option>`)}</select><button class="btn" id="bc">Clear</button>`:''}
 const MAC={'Refund policy':'Hi {{name}}, refunds under $200 are processed immediately; larger amounts need manager approval, which I have requested. You will hear back within one business day.','Request logs':'Hi {{name}}, could you send the request IDs and a timestamp so we can trace this?','Password reset steps':'Hi {{name}}, I have sent a fresh reset link. It is valid for 30 minutes.','Apology and escalation':'Hi {{name}}, I am sorry for the trouble. I have escalated this and a senior colleague will contact you today.'};
 function rt(){const t=D.find(z=>z.id===sel);const dv=t&&rt.id===sel&&$('rb')?$('rb').value:'';rt.id=sel;if(!t){$('th').innerHTML='<p style="padding:40px;color:var(--mut)">Select a ticket to see the conversation.</p>';$('dr').innerHTML='';return}
-$('th').innerHTML=`<div class="thh"><h2>${esc(t.subj)}</h2><div class="meta"><select id="ts2" aria-label="Status">${STS.map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`)}</select><select id="as" aria-label="Assignee">${AG.map(s=>`<option ${s===t.as?'selected':''}>${s}</option>`)}</select>${t.tags.map(g=>`<button class="pill" data-rt="${esc(g)}" title="Remove tag">${esc(g)} ×</button>`).join('')}<input id="ti" placeholder="+ tag, Enter" aria-label="Add tag" maxlength="24" style="width:110px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px">${t.view?`<span class="pill wa">${t.view} is viewing</span>`:''}${pii(t)?'<span class="pill bad">PII masked</span>':''}</div></div>
-<div class="msgs">${t.ch==='phone'?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${t.x.d}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${t.x.s}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${ago(z.t)}</small>${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}</div>
+$('th').innerHTML=`<div class="thh"><h2>${esc(mask(t.subj))}</h2><div class="meta"><select id="ts2" aria-label="Status">${STS.map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`)}</select><select id="as" aria-label="Assignee">${AG.map(s=>`<option ${s===t.as?'selected':''}>${s}</option>`)}</select>${t.tags.map(g=>`<button class="pill" data-rt="${esc(g)}" title="Remove tag">${esc(g)} ×</button>`).join('')}<input id="ti" placeholder="+ tag, Enter" aria-label="Add tag" maxlength="24" style="width:110px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px">${t.view?`<span class="pill wa">${esc(t.view)} is viewing</span>`:''}${pii(t)?'<span class="pill bad">PII masked</span>':''}</div></div>
+<div class="msgs">${t.ch==='phone'&&t.x?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${esc(t.x.d)}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${esc(t.x.s)}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&t.x&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${when(z.at)}</small>${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}</div>
+<details class="history"><summary>Customer timeline · ${esc(profile(t).name)} · ${contactCount(t.customerId)} contacts</summary>${timeline(t.customerId)}</details>
 <div class="cm"><textarea id="rb" placeholder="Reply to customer, or write an internal note" aria-label="Reply"></textarea><div class="ac"><select id="mc" aria-label="Macros"><option value="">Macros…</option>${Object.keys(MAC).map(k=>`<option>${k}</option>`)}</select><span class="sp"></span><button class="btn" id="nt">Add note</button><button class="btn p" id="sd">Send reply</button></div></div>`;
-$('rb').value=dv;const mg=document.querySelector('.msgs');mg.scrollTop=mg.scrollHeight;const f=[];if(t.k==='refund')f.push(['bad','Refund $480 is over your $200 limit']);if(t.hist>=3)f.push(['wa','Repeat contact ('+t.hist+')']);if(t.sent==='negative')f.push(['bad','Negative sentiment']);if(!PAUSE.includes(t.st)&&t.rem<60)f.push(['bad','SLA at risk']);if(pii(t))f.push(['wa','PII detected, masked']);
-$('dr').innerHTML=`<div><h4>Customer</h4><b>${esc(t.c[0])}</b><div class="kv"><span>Company</span><span>${esc(t.c[1])}</span></div><div class="kv"><span>Plan</span><span>${t.c[2]}</span></div><div class="kv"><span>Location</span><span>${t.c[3]}</span></div><div class="kv"><span>Past contacts</span><span>${t.hist}</span></div></div><div><h4>SLA</h4><div class="kv"><span>Next response</span><span class="sla ${slaC(t)}" data-d="${t.id}">${slaT(t)}</span></div><div class="kv"><span>Policy</span><span>${t.pr} · ${SLA[t.pr]/60}h business</span></div><p style="margin:4px 0 0;font-size:12px;color:var(--mut)">Clock runs in business hours only and pauses on pending or on-hold.</p></div><div><h4>Signals</h4><div class="chips">${f.length?f.map(z=>`<span class="pill ${z[0]}">${z[1]}</span>`).join(''):'<span class="pill ok">No flags</span>'}</div></div><div><h4>Coming next</h4><button class="btn" disabled style="width:100%;margin-bottom:6px">AI Co-Pilot draft (Phase 3)</button><button class="btn" disabled style="width:100%">Escalate to Jira (Phase 4)</button></div>`}
-function render(){rq();rt();$('app').classList.toggle('sel',sel!==null)}
+$('rb').value=dv;const mg=document.querySelector('.msgs');mg.scrollTop=mg.scrollHeight;const f=[];if(t.k==='refund')f.push(['bad','Refund $480 is over your $200 limit']);if(contactCount(t.customerId)>=3)f.push(['wa','Repeat contact ('+contactCount(t.customerId)+')']);if(t.sent==='negative')f.push(['bad','Negative sentiment']);if(!PAUSE.includes(t.st)&&t.rem<60)f.push(['bad','SLA at risk']);if(pii(t))f.push(['wa','PII detected, masked']);
+$('dr').innerHTML=`<div><h4>Customer</h4><b>${esc(profile(t).name)}</b><div class="kv"><span>Email</span><span>${esc(profile(t).email)}</span></div><div class="kv"><span>Company</span><span>${esc(profile(t).company)}</span></div><div class="kv"><span>Plan</span><span>${profile(t).plan}</span></div><div class="kv"><span>Location</span><span>${profile(t).city}</span></div><div class="kv"><span>Past contacts</span><span>${contactCount(t.customerId)}</span></div></div><div><h4>SLA</h4><div class="kv"><span>Next response</span><span class="sla ${slaC(t)}" data-d="${t.id}">${slaT(t)}</span></div><div class="kv"><span>Policy</span><span>${t.pr} · ${SLA[t.pr]/60}h business</span></div><p style="margin:4px 0 0;font-size:12px;color:var(--mut)">Clock runs in business hours only and pauses on pending or on-hold.</p></div><div><h4>Signals</h4><div class="chips">${f.length?f.map(z=>`<span class="pill ${z[0]}">${z[1]}</span>`).join(''):'<span class="pill ok">No flags</span>'}</div></div><div><h4>Coming next</h4><button class="btn" disabled style="width:100%;margin-bottom:6px">AI Co-Pilot draft (Phase 3)</button><button class="btn" disabled style="width:100%">Escalate to Jira (Phase 4)</button></div>`}
+function render(){updateBadge();rq();rt();$('app').classList.toggle('sel',sel!==null)}
 function toast(m,u){$('tm').textContent=m;undo=u||null;$('tu').style.display=u?'':'none';$('ts').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('ts').classList.remove('on'),u?7000:3500)}
-function setSt(ids,st){const pv=ids.map(i=>{const t=D.find(z=>z.id===i);const o=[t.st,t.as];t.st=st;if(st==='open'&&t.as==='Unassigned')t.as=ME;return[t,o]});toast(`${ids.length} ticket${ids.length>1?'s':''} set to ${st}`,()=>{pv.forEach(([t,o])=>{t.st=o[0];t.as=o[1]});render()});render()}
-function setAs(ids,a){const pv=ids.map(i=>{const t=D.find(z=>z.id===i),o=[t.st,t.as];t.as=a;if(t.st==='new')t.st='open';return[t,o]});toast(`${ids.length>1?ids.length+' tickets':'Ticket'} assigned to ${a}`,()=>{pv.forEach(([t,o])=>{t.st=o[0];t.as=o[1]});render()});render()}
+function setSt(ids,st){const pv=ids.map(i=>{const t=D.find(z=>z.id===i);const o=[t.st,t.as];t.st=st;if(st==='open'&&t.as==='Unassigned')t.as=ME;return[t,o]});toast(`${ids.length} ticket${ids.length>1?'s':''} set to ${st}`,()=>{pv.forEach(([t,o])=>{t.st=o[0];t.as=o[1]});save();render()});save();render()}
+function setAs(ids,a){const pv=ids.map(i=>{const t=D.find(z=>z.id===i),o=[t.st,t.as];t.as=a;if(t.st==='new')t.st='open';return[t,o]});toast(`${ids.length>1?ids.length+' tickets':'Ticket'} assigned to ${a}`,()=>{pv.forEach(([t,o])=>{t.st=o[0];t.as=o[1]});save();render()});save();render()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,.row,input');if(!b)return;
 if(b.dataset.c){chn=b.dataset.c;rq()}else if(b.dataset.w){vw=b.dataset.w;rq()}
-else if(b.classList.contains('row')||(b.type==='checkbox'&&b.closest('.row'))){const r=b.closest('.row'),id=+r.dataset.id;if(b.type==='checkbox'){b.checked?chk.add(id):chk.delete(id);rq();return}sel=id;render()}
-else if(b.id==='bc'){chk.clear();rq()}else if(b.id==='bk'){sel=null;render()}
-else if(b.id==='sd'||b.id==='nt'){const v=$('rb').value.trim(),t=D.find(z=>z.id===sel);if(!v)return;t.m.push({k:b.id==='sd'?'a':'n',w:ME,x:v,t:0});if(b.id==='sd'){t.st='pending';t.rem=SLA[t.pr]}toast(b.id==='sd'?'Reply sent, ticket set to pending':'Note added');render()}
-else if(b.dataset.rt!==undefined){const t=D.find(z=>z.id===sel);t.tags=t.tags.filter(x=>x!==b.dataset.rt);rt()}
+else if(b.classList.contains('row')||(b.type==='checkbox'&&b.closest('.row'))){const r=b.closest('.row'),id=+r.dataset.id;if(b.type==='checkbox'){b.checked?chk.add(id):chk.delete(id);rq();return}openTicket(id)}
+else if(b.dataset.ticket){jumpToTicket(+b.dataset.ticket)}
+else if(b.id==='resetDemo'){resetDemo()}
+else if(b.id==='bc'){chk.clear();rq()}else if(b.id==='bk'){nav('inbox');sel=null;render()}
+else if(b.id==='sd'||b.id==='nt'){const v=$('rb').value.trim(),t=D.find(z=>z.id===sel);if(!v)return;t.m.push({k:b.id==='sd'?'a':'n',w:ME,x:v,t:0,at:Date.now()});if(b.id==='sd'){t.st='pending';t.rem=SLA[t.pr]}$('rb').value='';save();toast(b.id==='sd'?'Reply sent, ticket set to pending':'Note added');render()}
+else if(b.dataset.rt!==undefined){const t=D.find(z=>z.id===sel);t.tags=t.tags.filter(x=>x!==b.dataset.rt);save();rt()}
 else if(b.id==='tu'&&undo){undo();undo=null;$('ts').classList.remove('on')}
-else if(b.id==='sp'){spd=spd===1?10:spd===10?60:1;b.textContent='Clock '+spd+'×'}
+else if(b.id==='sp'){spd=spd===1?10:spd===10?60:1;b.textContent='Clock '+spd+'×';save()}
 else if(b.id==='cl'||b.id==='kb'){b.id==='cl'?$('app').classList.toggle('col'):pal(1)}
 else if(b.dataset.v)nav(b.dataset.v)});
-document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ts2')setSt([sel],v);else if(i==='as')setAs([sel],v);else if(i==='ba'&&v){const a=[...chk];chk.clear();setAs(a,v)}else if(i==='bs'&&v){const a=[...chk];chk.clear();setSt(a,v)}else if(i==='mc'&&v){const t=D.find(z=>z.id===sel);$('rb').value=MAC[v].replace('{{name}}',t.c[0].split(' ')[0]);e.target.value=''}});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ts2')setSt([sel],v);else if(i==='as')setAs([sel],v);else if(i==='ba'&&v){const a=[...chk];chk.clear();setAs(a,v)}else if(i==='bs'&&v){const a=[...chk];chk.clear();setSt(a,v)}else if(i==='mc'&&v){const t=D.find(z=>z.id===sel);$('rb').value=MAC[v].replace('{{name}}',profile(t).name.split(' ')[0]);e.target.value=''}});
 $('se').oninput=e=>{q=e.target.value;rq()};
-const SOON={onboard:['AI Onboarding Studio','Phase 3','Describe your company once and let AI generate routing rules, guardrails and an embed snippet.'],brain:['Knowledge & Routing','Phase 3','Knowledge sources, plain-English routing rules and guardrail tests.'],widget:['Embed Widget Simulator','Phase 2','A live chat, email and simulated voice widget on a mock website that creates tickets in this inbox.']};
-function nav(v){document.querySelectorAll('.nv[data-v]').forEach(n=>n.dataset.v===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));const s=SOON[v];$('inbox').hidden=!!s;$('soon').hidden=!s;$('ttl').textContent=s?s[0]:'Unified Inbox';if(s)$('soon').innerHTML=`<div class="card"><span class="pill">${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p><p style="color:var(--mut)">This view is part of the roadmap and is not built yet. Phase 1 covers the unified inbox.</p></div>`}
-cmds=[['Go to Unified Inbox',()=>nav('inbox')],['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],['Filter: all channels',()=>{chn='all';rq()}],['Filter: chat',()=>{chn='chat';rq()}],['Filter: email',()=>{chn='email';rq()}],['Filter: phone',()=>{chn='phone';rq()}],['View: at risk',()=>{vw='risk';rq()}],['View: unassigned',()=>{vw='un';rq()}],['View: mine',()=>{vw='mine';rq()}],['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],ME):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',()=>{D=seed();chk.clear();pick();render()}]];
-cmds.forEach(c=>{if(/^(Filter|View|Set|Assign):/.test(c[0])){const f=c[1];c[1]=()=>{nav('inbox');f()}}});
+const SOON={onboard:['AI Onboarding Studio','Phase 3','Describe your company once and let AI generate routing rules, guardrails and an embed snippet.'],brain:['Knowledge & Routing','Phase 3','Knowledge sources, plain-English routing rules and guardrail tests.']};
+function nav(v) {
+  $('mobileNav').value=v;
+  document.querySelectorAll('.nv[data-v]').forEach(n=>{
+    if(n.dataset.v===v)n.setAttribute('aria-current','page');
+    else n.removeAttribute('aria-current');
+  });
+  $('inbox').hidden=v!=='inbox';
+  $('widget').hidden=v!=='widget';
+  const roadmap=SOON[v];
+  $('soon').hidden=!roadmap;
+  $('ttl').textContent=v==='widget'?'Embed Widget Simulator':roadmap?roadmap[0]:'Unified Inbox';
+  if(v==='widget')widgetProfile();
+  if(roadmap)$('soon').innerHTML=`<div class="card"><span class="pill">${roadmap[1]}</span><h2>${roadmap[0]}</h2><p>${roadmap[2]}</p><p style="color:var(--mut)">Planned for the next phase.</p></div>`;
+}
+cmds=[['Go to Unified Inbox',()=>nav('inbox')],['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],ME):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
+function showQueue(channel,view){
+ nav('inbox');chn=channel;vw=view;chk.clear();
+ const visible=list();sel=innerWidth>760&&visible.some(t=>t.id===sel)?sel:null;
+ render();
+}
 function pal(on){$('ov').classList.toggle('on',on);if(on){$('pi').value='';pi=0;pr();$('pi').focus()}}
 function pr(){const s=$('pi').value.toLowerCase(),L=cmds.filter(c=>c[0].toLowerCase().includes(s));pi=Math.min(pi,Math.max(0,L.length-1));$('pl').innerHTML=L.map((c,i)=>`<button class="${i===pi?'on':''}" data-i="${i}">${c[0]}</button>`).join('');pr.L=L}
 $('pi').oninput=()=>{pi=0;pr()};$('pi').onkeydown=e=>{if(e.key==='ArrowDown'){pi=Math.min(pi+1,pr.L.length-1);pr();e.preventDefault()}else if(e.key==='ArrowUp'){pi=Math.max(pi-1,0);pr();e.preventDefault()}else if(e.key==='Enter'&&pr.L[pi]){pal(0);pr.L[pi][1]()}else if(e.key==='Escape')pal(0)};
 $('pl').onclick=e=>{const b=e.target.closest('button');if(b){pal(0);pr.L[+b.dataset.i][1]()}};$('ov').onclick=e=>{if(e.target.id==='ov')pal(0)};
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(1)}else if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&$('sd'))$('sd').click();else if(e.key==='Enter'&&e.target.id==='ti'){const g=e.target.value.trim(),t=D.find(z=>z.id===sel);if(g&&t&&!t.tags.includes(g)){t.tags.push(g);rt();$('ti').focus()}}else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('row')){e.preventDefault();e.target.click()}
-else if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&!$('inbox').hidden&&!$('ov').classList.contains('on')){if(e.key==='/'){e.preventDefault();$('se').focus()}else if(e.key==='j'||e.key==='k'){const L=list(),i=L.findIndex(t=>t.id===sel);if(L.length){sel=L[e.key==='j'?Math.min(i+1,L.length-1):Math.max(i-1,0)].id;render();const r=document.querySelector('.row.sel');if(r)r.scrollIntoView({block:'nearest'})}}}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(1)}else if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!$('inbox').hidden&&!$('ov').classList.contains('on')&&$('sd'))$('sd').click();else if(e.key==='Enter'&&e.target.id==='ti'){const g=e.target.value.trim(),t=D.find(z=>z.id===sel);if(g&&t&&!t.tags.includes(g)){t.tags.push(g);save();rt();$('ti').focus()}}else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('row')){e.preventDefault();e.target.click()}
+else if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&!$('inbox').hidden&&!$('ov').classList.contains('on')){if(e.key==='/'){e.preventDefault();$('se').focus()}else if(e.key==='j'||e.key==='k'){const L=list(),i=L.findIndex(t=>t.id===sel);if(L.length){openTicket(L[e.key==='j'?Math.min(i+1,L.length-1):Math.max(i-1,0)].id);const r=document.querySelector('.row.sel');if(r)r.scrollIntoView({block:'nearest'})}}}});
 function tick(){let open,cr=0;for(let n=0;n<spd;n++){open=clock>=540&&clock<1080;if(open){clock++;D.forEach(t=>{if(!PAUSE.includes(t.st)){t.rem--;if(t.rem===59||t.rem===-1)cr=1}});after=0}else{after++;if(after>6){clock=540;after=0}}}if(cr&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.row')))rq();
 $('clk').className='pill '+(open?'ok':'wa');$('clk').textContent=(open?'Business hours ':'After hours, SLA paused ')+String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
 document.querySelectorAll('[data-s]').forEach(n=>{const t=D.find(z=>z.id===+n.dataset.s);if(t){n.textContent=slaT(t);n.className='sla '+slaC(t)}});document.querySelectorAll('[data-d]').forEach(n=>{const t=D.find(z=>z.id===+n.dataset.d);if(t){n.textContent=slaT(t);n.className='sla '+slaC(t)}})}
 function pick(){const t=D.find(z=>z.id===1001)||list()[0];sel=innerWidth>760&&t?t.id:null}
 addEventListener('resize',()=>{if(innerWidth>760&&sel===null){pick();render()}});
+const STORAGE_KEY = 'aifront.omnichannel.v2';
+const channels = {chat:'Chat', email:'Email', phone:'Voice call', shared:'Shared channel'};
+const visitor = $('visitor');
+const form = $('contactForm');
+let channel = 'chat';
+let storageLimited = false;
+function channelName(ticket) {
+  return ticket.provider || channels[ticket.ch];
+}
+function contactCount(id) {
+  return profiles.get(id).priorContacts + D.reduce((count,t) =>
+    count + (t.customerId === id ? t.m.filter(m => m.k === 'c').length : 0), 0);
+}
+function when(at) {
+  const minutes = Math.max(0, Math.floor((Date.now() - at) / 60000));
+  return minutes ? ago(minutes) : 'just now';
+}
+function timeline(id) {
+  const events = D.filter(t => t.customerId === id)
+    .flatMap(t => t.m.map(m => ({t,m}))).sort((a,b) => b.m.at-a.m.at || b.t.id-a.t.id);
+  return '<ol>'+events.map(({t,m}) => `<li><small>${channelName(t)} · ${esc(m.w)} · ${m.k==='n'?'Internal note · ':''}${when(m.at)}</small><button data-ticket="${t.id}">#${t.id}</button><p>${esc(mask(m.x))}</p></li>`).join('')+'</ol>';
+}
+function updateBadge() {
+  const count = D.filter(t => t.unread).length;
+  $('unread').hidden = !count;
+  $('unread').textContent = count;
+  $('unread').parentElement.setAttribute('aria-label', 'Unified Inbox'+(count?', '+count+' unread tickets':''));
+}
+function openTicket(id) {
+  const ticket = D.find(t => t.id === id);
+  if (!ticket) return;
+  sel=id;
+  if (ticket.unread) {ticket.unread=false;save()}
+  render();
+}
+function jumpToTicket(id) {
+  const ticket=D.find(t => t.id===id);
+  if (!ticket) return;
+  q='';$('se').value='';chn='all';vw=ticket.st==='solved'?'solved':'open';chk.clear();
+  nav('inbox');openTicket(id);
+  document.querySelector('.row.sel')?.scrollIntoView({block:'nearest'});
+}
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({version:2,tickets:D,clock,after,spd}));
+  } catch {
+    if (!storageLimited) toast('Browser storage is unavailable. Changes last for this session.');
+    storageLimited=true;
+  }
+}
+function restore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    if (state.version!==2 || !Array.isArray(state.tickets) || !state.tickets.length) return;
+    const ids=new Set();
+    for (const t of state.tickets) {
+      if (!Number.isSafeInteger(t.id) || ids.has(t.id) || !profiles.has(t.customerId) ||
+          !Object.hasOwn(channels,t.ch) || !Object.hasOwn(SLA,t.pr) || !STS.includes(t.st) ||
+          !AG.includes(t.as) || !Number.isFinite(t.rem) || typeof t.subj!=='string' ||
+          !Array.isArray(t.tags) || !t.tags.every(g=>typeof g==='string') ||
+          !Array.isArray(t.m) || !t.m.every(m=>m && ['c','a','n'].includes(m.k) && typeof m.x==='string' && typeof m.w==='string' && Number.isFinite(m.at)) ||
+          (t.provider && !['Slack','Teams'].includes(t.provider)) ||
+          (t.x && !(Array.isArray(t.x.a) && Array.isArray(t.x.tr)))) return;
+      ids.add(t.id);
+    }
+    D=state.tickets;
+    if(Number.isInteger(state.clock)&&state.clock>=540&&state.clock<=1080) clock=state.clock;
+    after=Number.isInteger(state.after)?state.after:0;
+    spd=[1,10,60].includes(state.spd)?state.spd:1;
+  } catch { /* Restricted storage or an incomplete snapshot: use the in-memory seed. */ }
+}
+function resetDemo() {
+  D=seed();clock=630;after=0;spd=1;chk.clear();q='';chn='all';vw='open';rt.id=null;
+  $('se').value='';$('sp').textContent='Clock 1×';$('app').classList.remove('col');
+  visitor.selectedIndex=0;form.reset();setChannel('chat');togglePanel(false);widgetProfile();
+  nav('inbox');pick();render();save();
+  toast('Demo data reset'+(storageLimited?' for this session.':'.'));
+}
+function widgetProfile() {
+  const c=profiles.get(visitor.value);
+  $('visitorEmail').textContent=c.email;
+  $('receipt').textContent=c.name+' · '+contactCount(c.id)+' contacts across all channels';
+}
+function togglePanel(open) {
+  $('contactPanel').hidden=!open;
+  $('launcher').setAttribute('aria-expanded',String(open));
+  if(open) $('inboundText').focus(); else if(!$('widget').hidden) $('launcher').focus();
+}
+function setChannel(value) {
+  channel=value;
+  document.querySelectorAll('[data-channel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.channel===channel)));
+  $('subjectLabel').hidden=channel!=='email';$('subject').required=channel==='email';
+  $('providerLabel').hidden=channel!=='shared';
+  $('consentLabel').hidden=channel!=='phone';$('voiceConsent').required=channel==='phone';$('voiceConsent').checked=false;
+  $('bodyLabel').textContent={chat:'Your message',email:'Email body',phone:'Simulated call transcript',shared:'Thread message'}[channel];
+  $('submitContact').textContent={chat:'Send chat',email:'Send email',phone:'Submit transcript',shared:'Post to thread'}[channel];
+}
+visitor.innerHTML=CU.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.company)}</option>`).join('');
+document.querySelector('.channelTabs').innerHTML=Object.entries(channels).map(([key,label])=>
+  `<button type="button" class="chip" data-channel="${key}">${label}</button>`).join('');
+document.querySelector('.channelTabs').onclick=e=>{
+  const b=e.target.closest('[data-channel]');
+  if(b && b.dataset.channel!==channel){form.reset();setChannel(b.dataset.channel);widgetProfile()}
+};
+visitor.onchange=()=>{form.reset();setChannel(channel);widgetProfile()};
+$('launcher').onclick=()=>togglePanel($('contactPanel').hidden);
+$('dismissWidget').onclick=()=>togglePanel(false);
+$('mobileNav').onchange=e=>nav(e.target.value);
+form.onsubmit=e=>{
+  e.preventDefault();
+  const body=$('inboundText').value.trim(),subject=$('subject').value.trim();
+  if(!body || (channel==='email'&&!subject)){toast('Enter '+(!body?'a message.':'an email subject.'));return}
+  if(channel==='phone'&&!$('voiceConsent').checked) return;
+  const customerId=visitor.value,c=profiles.get(customerId),provider=channel==='shared'?$('provider').value:'';
+  const now=Date.now();
+  // Chat and shared channels continue the open conversation for this identity and provider.
+  let ticket=(channel==='chat'||channel==='shared')&&D.find(t=>t.widget&&t.customerId===customerId&&t.ch===channel&&(t.provider||'')===provider&&t.st!=='solved');
+  if(!ticket){
+    ticket={id:D.reduce((max,t)=>Math.max(max,t.id),999)+1,customerId,ch:channel,provider,
+      subj:channel==='email'?subject:channel==='phone'?'Voice call transcript':body.split('\n')[0].slice(0,100),
+      pr:'normal',rem:SLA.normal,st:'new',as:'Unassigned',tags:[],sent:'neutral',m:[],widget:true};
+    D.unshift(ticket);
+  } else if(PAUSE.includes(ticket.st)){ticket.st='open';ticket.rem=SLA[ticket.pr]}
+  ticket.m.push({k:'c',w:c.name,x:body,t:0,at:now,...(channel==='phone'?{consented:true}:{})});
+  ticket.unread=true;
+  save();render();form.reset();if(provider)$('provider').value=provider;setChannel(channel);
+  $('receipt').innerHTML=`<strong>${channelName(ticket)} received</strong> · ${esc(c.name)} · ${contactCount(customerId)} contacts <button data-ticket="${ticket.id}">Open ticket #${ticket.id} ↗</button>`;
+};
+setChannel('chat');restore();widgetProfile();
+$('sp').textContent='Clock '+spd+'×';
+addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 tick();setInterval(tick,1000);pick();render();
+
 </script></body></html>
