@@ -52,6 +52,17 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .receipt{min-height:44px}.m{overflow-wrap:anywhere}
 @media(max-width:930px){.storebody{grid-template-columns:1fr}.widgetdock{width:min(100%,380px);justify-self:end}.storebody{min-height:0}}
 @media(max-width:760px){#mobileNav{display:block;max-width:46vw}.top{flex-wrap:wrap;gap:5px}.top #ttl{display:none}.top .btn,.top #clk{font-size:11px}.guides h1{font-size:36px}.storehead{padding:12px}.storebody{gap:12px}.guides>p{margin-bottom:14px}}
+
+#widgetChat{padding:12px 14px 0}
+#chatHistoryTitle{font-size:13px;margin:0 0 6px}
+#chatLog{height:clamp(140px,24vh,235px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+#chatLog .chatBubble{flex:none;align-self:flex-start;max-width:90%;border:1px solid var(--line);border-radius:10px 10px 10px 2px;background:var(--card);padding:7px 10px}
+#chatLog .outgoing{align-self:flex-end;background:#204b41;color:#fff;border-color:transparent;border-radius:10px 10px 2px 10px}
+.chatBubble p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.chatBubble small{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:11px}
+.chatBubble time{white-space:nowrap}
+.chatDay,.chatEmpty{align-self:center;color:var(--mut);font-size:12px;margin:0}
+#widgetChat:not([hidden]) + form textarea{min-height:44px;height:48px}
 </style></head><body>
 <div class="app" id="app"><nav class="sb" aria-label="Main"><div class="br"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="28" height="28" rx="8" fill="url(#g)"/><path d="M14 6l7 15h-4l-3-7-3 7H7z" fill="#fff"/><circle cx="14" cy="21.5" r="1.6" fill="#fff"/></svg><span>AiFront</span></div><div class="tag">Sovereign intelligence at the point of inquiry</div>
 <button class="nv" data-v="onboard"><i>✦</i><span>AI Onboarding Studio</span></button><button class="nv" data-v="inbox" aria-label="Unified Inbox" aria-current="page"><i>▤</i><span>Unified Inbox</span><small id="unread" hidden></small></button><button class="nv" data-v="brain"><i>◈</i><span>Knowledge &amp; Routing</span></button><button class="nv" data-v="widget"><i>◔</i><span>Embed Widget Simulator</span></button><div style="flex:1"></div><button class="nv" id="cl"><i>⇤</i><span>Collapse</span></button></nav>
@@ -71,6 +82,10 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
         <section id="contactPanel" aria-label="Contact Northline support" hidden>
           <div class="panelhead"><div><small>Northline</small><h2>Contact support</h2></div><button type="button" id="dismissWidget" aria-label="Close support panel">×</button></div>
           <div class="channelTabs" aria-label="Contact channel" role="group"></div>
+          <section id="widgetChat" aria-labelledby="chatHistoryTitle" hidden>
+            <h3 id="chatHistoryTitle">Chat history</h3>
+            <div id="chatLog" role="log" aria-label="Chat messages" tabindex="0"></div>
+          </section>
           <form id="contactForm">
             <label id="providerLabel" hidden>Shared channel<select id="provider"><option>Slack</option><option>Teams</option></select></label>
             <label id="subjectLabel" hidden>Subject<input id="subject" maxlength="100" placeholder="What is your email about?"></label>
@@ -161,7 +176,7 @@ const n=chk.size;$('bu').hidden=!n;$('bu').innerHTML=n?`<b>${n} selected</b><sel
 const MAC={'Refund policy':'Hi {{name}}, refunds under $200 are processed immediately; larger amounts need manager approval, which I have requested. You will hear back within one business day.','Request logs':'Hi {{name}}, could you send the request IDs and a timestamp so we can trace this?','Password reset steps':'Hi {{name}}, I have sent a fresh reset link. It is valid for 30 minutes.','Apology and escalation':'Hi {{name}}, I am sorry for the trouble. I have escalated this and a senior colleague will contact you today.'};
 function rt(){const t=D.find(z=>z.id===sel);const dv=t&&rt.id===sel&&$('rb')?$('rb').value:'';rt.id=sel;if(!t){$('th').innerHTML='<p style="padding:40px;color:var(--mut)">Select a ticket to see the conversation.</p>';$('dr').innerHTML='';return}
 $('th').innerHTML=`<div class="thh"><h2>${esc(mask(t.subj))}</h2><div class="meta"><select id="ts2" aria-label="Status">${STS.map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`)}</select><select id="as" aria-label="Assignee">${AG.map(s=>`<option ${s===t.as?'selected':''}>${s}</option>`)}</select>${t.tags.map(g=>`<button class="pill" data-rt="${esc(g)}" title="Remove tag">${esc(g)} ×</button>`).join('')}<input id="ti" placeholder="+ tag, Enter" aria-label="Add tag" maxlength="24" style="width:110px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px">${t.view?`<span class="pill wa">${esc(t.view)} is viewing</span>`:''}${pii(t)?'<span class="pill bad">PII masked</span>':''}</div></div>
-<div class="msgs">${t.ch==='phone'&&t.x?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${esc(t.x.d)}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${esc(t.x.s)}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&t.x&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${when(z.at)}</small>${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}</div>
+<div class="msgs">${t.ch==='phone'&&t.x?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${esc(t.x.d)}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${esc(t.x.s)}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&t.x&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${messageTime(z.at)} · ${when(z.at)}</small>${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}</div>
 <details class="history"><summary>Customer timeline · ${esc(profile(t).name)} · ${contactCount(t.customerId)} contacts</summary>${timeline(t.customerId)}</details>
 <div class="cm"><textarea id="rb" placeholder="Reply to customer, or write an internal note" aria-label="Reply"></textarea><div class="ac"><select id="mc" aria-label="Macros"><option value="">Macros…</option>${Object.keys(MAC).map(k=>`<option>${k}</option>`)}</select><span class="sp"></span><button class="btn" id="nt">Add note</button><button class="btn p" id="sd">Send reply</button></div></div>`;
 $('rb').value=dv;const mg=document.querySelector('.msgs');mg.scrollTop=mg.scrollHeight;const f=[];if(t.k==='refund')f.push(['bad','Refund $480 is over your $200 limit']);if(contactCount(t.customerId)>=3)f.push(['wa','Repeat contact ('+contactCount(t.customerId)+')']);if(t.sent==='negative')f.push(['bad','Negative sentiment']);if(!PAUSE.includes(t.st)&&t.rem<60)f.push(['bad','SLA at risk']);if(pii(t))f.push(['wa','PII detected, masked']);
@@ -196,7 +211,7 @@ function nav(v) {
   const roadmap=SOON[v];
   $('soon').hidden=!roadmap;
   $('ttl').textContent=v==='widget'?'Embed Widget Simulator':roadmap?roadmap[0]:'Unified Inbox';
-  if(v==='widget')widgetProfile();
+  if(v==='widget'){widgetProfile();showChatHistory()}
   if(roadmap)$('soon').innerHTML=`<div class="card"><span class="pill">${roadmap[1]}</span><h2>${roadmap[0]}</h2><p>${roadmap[2]}</p><p style="color:var(--mut)">Planned for the next phase.</p></div>`;
 }
 cmds=[['Go to Unified Inbox',()=>nav('inbox')],['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],ME):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
@@ -222,6 +237,7 @@ const visitor = $('visitor');
 const form = $('contactForm');
 let channel = 'chat';
 let storageLimited = false;
+let lastSnapshot=null;
 function channelName(ticket) {
   return ticket.provider || channels[ticket.ch];
 }
@@ -232,6 +248,30 @@ function contactCount(id) {
 function when(at) {
   const minutes = Math.max(0, Math.floor((Date.now() - at) / 60000));
   return minutes ? ago(minutes) : 'just now';
+}
+const localTime = new Intl.DateTimeFormat(undefined, {hour:'numeric',minute:'2-digit'});
+const localDay = new Intl.DateTimeFormat(undefined, {year:'numeric',month:'short',day:'numeric'});
+function messageTime(at) {
+  const date=new Date(at);
+  return `<time datetime="${date.toISOString()}" title="${esc(date.toLocaleString())}">${esc(localTime.format(date))}</time>`;
+}
+function showChatHistory() {
+  const visible=channel==='chat';
+  $('widgetChat').hidden=!visible;
+  if(!visible || $('contactPanel').hidden || $('widget').hidden) return;
+  const log=$('chatLog');
+  const messages=D.filter(t=>t.customerId===visitor.value && t.ch==='chat')
+    .flatMap(t=>t.m.filter(m=>m.k==='a' || m.k==='c'))
+    .sort((a,b)=>a.at-b.at);
+  let previousDay='';
+  log.innerHTML=messages.map(m=>{
+    const day=localDay.format(m.at);
+    const divider=day===previousDay?'':`<p class="chatDay">${esc(day)}</p>`;
+    previousDay=day;
+    const outgoing=m.k==='c';
+    return divider+`<div class="chatBubble ${outgoing?'outgoing':''}"><small><b>${outgoing?'You':esc(m.w)+' · Support'}</b>${messageTime(m.at)}</small><p>${esc(mask(m.x))}</p></div>`;
+  }).join('') || '<p class="chatEmpty">Your conversation will appear here.</p>';
+  log.scrollTop=log.scrollHeight;
 }
 function timeline(id) {
   const events = D.filter(t => t.customerId === id)
@@ -260,7 +300,9 @@ function jumpToTicket(id) {
 }
 function save() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({version:2,tickets:D,clock,after,spd}));
+    const raw=JSON.stringify({version:2,tickets:D,clock,after,spd});
+    localStorage.setItem(STORAGE_KEY,raw);
+    lastSnapshot=raw;
   } catch {
     if (!storageLimited) toast('Browser storage is unavailable. Changes last for this session.');
     storageLimited=true;
@@ -284,6 +326,7 @@ function restore() {
       ids.add(t.id);
     }
     D=state.tickets;
+    lastSnapshot=raw;
     if(Number.isInteger(state.clock)&&state.clock>=540&&state.clock<=1080) clock=state.clock;
     after=Number.isInteger(state.after)?state.after:0;
     spd=[1,10,60].includes(state.spd)?state.spd:1;
@@ -304,10 +347,11 @@ function widgetProfile() {
 function togglePanel(open) {
   $('contactPanel').hidden=!open;
   $('launcher').setAttribute('aria-expanded',String(open));
-  if(open) $('inboundText').focus(); else if(!$('widget').hidden) $('launcher').focus();
+  if(open){showChatHistory();$('inboundText').focus()} else if(!$('widget').hidden) $('launcher').focus();
 }
 function setChannel(value) {
   channel=value;
+  showChatHistory();
   document.querySelectorAll('[data-channel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.channel===channel)));
   $('subjectLabel').hidden=channel!=='email';$('subject').required=channel==='email';
   $('providerLabel').hidden=channel!=='shared';
@@ -326,6 +370,11 @@ visitor.onchange=()=>{form.reset();setChannel(channel);widgetProfile()};
 $('launcher').onclick=()=>togglePanel($('contactPanel').hidden);
 $('dismissWidget').onclick=()=>togglePanel(false);
 $('mobileNav').onchange=e=>nav(e.target.value);
+$('inboundText').addEventListener('keydown',e=>{
+  if(channel!=='chat' || e.key!=='Enter' || e.shiftKey || e.isComposing) return;
+  e.preventDefault();
+  if(!e.repeat && $('inboundText').value.trim()) form.requestSubmit();
+});
 form.onsubmit=e=>{
   e.preventDefault();
   const body=$('inboundText').value.trim(),subject=$('subject').value.trim();
@@ -344,12 +393,24 @@ form.onsubmit=e=>{
   ticket.m.push({k:'c',w:c.name,x:body,t:0,at:now,...(channel==='phone'?{consented:true}:{})});
   ticket.unread=true;
   save();render();form.reset();if(provider)$('provider').value=provider;setChannel(channel);
+  if(channel==='chat') $('inboundText').focus();
   $('receipt').innerHTML=`<strong>${channelName(ticket)} received</strong> · ${esc(c.name)} · ${contactCount(customerId)} contacts <button data-ticket="${ticket.id}">Open ticket #${ticket.id} ↗</button>`;
 };
 setChannel('chat');restore();widgetProfile();
 $('sp').textContent='Clock '+spd+'×';
-addEventListener('pagehide',save);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+addEventListener('storage',e=>{
+  if(e.key!==STORAGE_KEY || !e.newValue || e.newValue===lastSnapshot)return;
+  restore();
+  if(sel!==null && !D.some(t=>t.id===sel))sel=null;
+  updateBadge();rq();
+  if(!$('inbox').hidden)rt();
+  if(!$('widget').hidden){widgetProfile();showChatHistory()}
+});
+function saveClock() {
+  try {if(localStorage.getItem(STORAGE_KEY)===lastSnapshot)save()} catch { /* Session-only preview. */ }
+}
+addEventListener('pagehide',saveClock);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveClock()});
 tick();setInterval(tick,1000);pick();render();
 
 </script></body></html>
