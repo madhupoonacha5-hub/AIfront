@@ -65,6 +65,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 #widgetChat:not([hidden]) + form textarea{min-height:44px;height:48px}
 .sb{overflow-y:auto}.sb .nv{flex:none}.col #teamSection{display:none}.teamLabel{font-size:11px;color:#adb3cd;padding:7px 10px 2px}.teamLabel,#teamQueues button{letter-spacing:.02em}#teamQueues button{display:flex;justify-content:space-between;width:100%;padding:4px 12px 4px 27px;color:#d6d8ea;background:none;border:0;font-size:12px;border-radius:5px}#teamQueues button:hover,#teamQueues button[aria-pressed=true]{background:#292d47;color:white}.queueSelect,.reportFilters,#policyInputs{display:flex;gap:10px;flex-wrap:wrap}.queueSelect label,.reportFilters label,#policyInputs label{display:grid;gap:3px;font-size:12px;color:var(--mut)}.queueSelect label{flex:1}.ownerLabel{color:var(--mut);font-size:12px}
 #reports{overflow:auto;padding:clamp(12px,3vw,36px);flex:1;min-width:0}.reporthead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.reporthead h1{margin:0;font-size:clamp(23px,3vw,36px);letter-spacing:-.04em}.reporthead p,#reports article>p,#reports details p{color:var(--mut);font-size:13px}.reportFilters select,#policyInputs input{border:1px solid var(--line);border-radius:6px;padding:6px;background:var(--card);color:var(--ink)}.reportCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.reportCards>div,#reports article,.method{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.chartAxis{font-size:11px;color:var(--mut);margin-top:4px}.reportCards strong{display:block;font-size:28px}.reportCards small{color:var(--mut)}#reports article{margin:12px 0}#reports h2{font-size:17px;margin:0}.tableScroll{overflow:auto;max-height:320px}.tableScroll table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.tableScroll th,.tableScroll td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.tableScroll th{position:sticky;top:0;background:var(--bg)}#reports summary{cursor:pointer;font-weight:600;padding:6px 0}#volumeBars{display:flex;gap:3px;height:85px;border-bottom:1px solid var(--line);margin-top:14px}#volumeBars div{flex:1;display:flex;flex-direction:column;justify-content:end;background:var(--bg)}#volumeBars i,.legend i{display:block;background:#7253bb}#volumeBars i+i,.legend i:first-child{background:#29766b}.legend{display:flex;gap:6px;align-items:center}.legend i{height:9px;width:9px}.legend i:nth-child(2){margin-left:12px}.linkBtn{border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer}#policyInputs{margin:9px 0}#policyInputs input{width:105px}@media(max-width:760px){.reportCards{grid-template-columns:1fr 1fr}.reporthead{align-items:start}}
+#soon{max-width:none;overflow:auto}#soon article{max-width:780px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}#soon label{display:grid;gap:5px;margin:8px 0}#soon label.inline{display:inline-flex;margin-right:14px}#soon textarea,#soon input:not([type=checkbox]),#soon select{padding:7px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--bg)}#soon textarea{width:100%;min-height:60px}#soon table{width:100%;text-align:left}#soon td,#soon th{padding:5px;border-bottom:1px solid var(--line)}#soon pre{white-space:pre-wrap;overflow-wrap:anywhere}#draftReview{max-height:22vh;overflow:auto;padding:8px;background:var(--acs)}.embedOnly .sb,.embedOnly .top,.embedOnly .guides,.embedOnly .storehead,.embedOnly .receipt{display:none}.embedOnly .app,.embedOnly .storebody{display:block}.embedOnly .widgetdock{width:100%}.embedOnly #widget{padding:0}
 </style></head><body>
 <div class="app" id="app"><nav class="sb" aria-label="Main"><div class="br"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="28" height="28" rx="8" fill="url(#g)"/><path d="M14 6l7 15h-4l-3-7-3 7H7z" fill="#fff"/><circle cx="14" cy="21.5" r="1.6" fill="#fff"/></svg><span>AiFront</span></div><div class="tag">Sovereign intelligence at the point of inquiry</div>
 <button class="nv" data-v="onboard"><i>✦</i><span>AI Onboarding Studio</span></button><button class="nv" data-v="inbox" aria-label="Unified Inbox" aria-current="page"><i>▤</i><span>Unified Inbox</span><small id="unread" hidden></small></button><div id="teamSection"><div class="teamLabel">Team inboxes · open</div><div id="teamQueues"></div><button class="nv" id="solvedQueue"><i>✓</i><span>Solved tickets</span></button></div><button class="nv" data-v="reports"><i>▥</i><span>Reporting</span></button><button class="nv" data-v="brain"><i>◈</i><span>Knowledge &amp; Routing</span></button><button class="nv" data-v="widget"><i>◔</i><span>Embed Widget Simulator</span></button><div style="flex:1"></div><button class="nv" id="cl"><i>⇤</i><span>Collapse</span></button></nav>
@@ -200,9 +201,9 @@ function rt(){const t=D.find(z=>z.id===sel);const dv=t&&rt.id===sel&&$('rb')?$('
 $('th').innerHTML=`<div class="thh"><h2>${esc(mask(t.subj))}</h2><div class="meta"><button class="btn" id="resolveTicket">${t.st==='solved'?'Reopen ticket':'Close ticket'}</button><select id="ts2" aria-label="Status">${STS.map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`)}</select><select id="as" aria-label="Assignee">${AG.map(s=>`<option ${s===t.as?'selected':''}>${s}</option>`)}</select>${t.tags.map(g=>`<button class="pill" data-rt="${esc(g)}" title="Remove tag">${esc(g)} ×</button>`).join('')}<input id="ti" placeholder="+ tag, Enter" aria-label="Add tag" maxlength="24" style="width:110px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px">${pii(t)?'<span class="pill bad">PII masked</span>':''}</div></div>
 <div class="msgs">${t.ch==='phone'&&t.x?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${esc(t.x.d)}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${esc(t.x.s)}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&t.x&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${messageTime(z.at)} · ${when(z.at)}</small>${t.ch==='phone'&&z.k==='c'?'<b>'+ (z.consented?'Consent confirmed':'Consent not recorded')+'</b><br>':''}${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}</div>
 ${ticketAudit(t)}<details class="history"><summary>Customer timeline · ${esc(profile(t).name)} · ${contactCount(t.customerId)} contacts</summary>${timeline(t.customerId)}</details>
-<div class="cm"><textarea id="rb" placeholder="Reply to customer, or write an internal note" aria-label="Reply"></textarea><div class="ac"><select id="mc" aria-label="Macros"><option value="">Macros…</option>${Object.keys(MAC).map(k=>`<option>${k}</option>`)}</select><span class="sp"></span><button class="btn" id="nt">Add note</button><button class="btn p" id="sd">Send reply</button></div></div>`;
+<div class="cm"><div id="draftReview" hidden></div><button class="btn" id="makeDraft">Draft reply with sources</button><textarea id="rb" placeholder="Reply to customer, or write an internal note" aria-label="Reply"></textarea><div class="ac"><select id="mc" aria-label="Macros"><option value="">Macros…</option>${Object.keys(MAC).map(k=>`<option>${k}</option>`)}</select><span class="sp"></span><button class="btn" id="nt">Add note</button><button class="btn p" id="sd">Send reply</button></div></div>`;
 $('rb').value=dv;const mg=document.querySelector('.msgs');mg.scrollTop=mg.scrollHeight;const f=[];if(t.k==='refund')f.push(['bad','Refund $480 is over your $200 limit']);if(contactCount(t.customerId)>=3)f.push(['wa','Repeat contact ('+contactCount(t.customerId)+')']);if(t.sent==='negative')f.push(['bad','Negative sentiment']);if(atRisk(t))f.push(['bad','SLA at risk']);if(pii(t))f.push(['wa','PII detected, masked']);
-$('dr').innerHTML=`<div><h4>Customer</h4><b>${esc(profile(t).name)}</b><div class="kv"><span>Email</span><span>${esc(profile(t).email)}</span></div><div class="kv"><span>Company</span><span>${esc(profile(t).company)}</span></div><div class="kv"><span>Plan</span><span>${profile(t).plan}</span></div><div class="kv"><span>Location</span><span>${profile(t).city}</span></div><div class="kv"><span>Past contacts</span><span>${contactCount(t.customerId)}</span></div></div><div><h4>SLA</h4><div class="kv"><span>${t.ops.wait?.kind??'Reply SLA'}</span><span class="sla ${slaC(t)}" data-d="${t.id}">${slaT(t)}</span></div><div class="kv"><span>Policy</span><span>${t.pr} · ${SLA[t.pr]/60}h business</span></div><p style="margin:4px 0 0;font-size:12px;color:var(--mut)">Clock runs in business hours only and pauses on pending or on-hold.</p></div><div><h4>Signals</h4><div class="chips">${f.length?f.map(z=>`<span class="pill ${z[0]}">${z[1]}</span>`).join(''):'<span class="pill ok">No flags</span>'}</div></div><div><h4>Coming next</h4><button class="btn" disabled style="width:100%;margin-bottom:6px">AI Co-Pilot draft (Phase 3)</button><button class="btn" disabled style="width:100%">Escalate to Jira (Phase 4)</button></div>`}
+$('dr').innerHTML=`<div><h4>Customer</h4><b>${esc(profile(t).name)}</b><div class="kv"><span>Email</span><span>${esc(profile(t).email)}</span></div><div class="kv"><span>Company</span><span>${esc(profile(t).company)}</span></div><div class="kv"><span>Plan</span><span>${profile(t).plan}</span></div><div class="kv"><span>Location</span><span>${profile(t).city}</span></div><div class="kv"><span>Past contacts</span><span>${contactCount(t.customerId)}</span></div></div><div><h4>SLA</h4><div class="kv"><span>${t.ops.wait?.kind??'Reply SLA'}</span><span class="sla ${slaC(t)}" data-d="${t.id}">${slaT(t)}</span></div><div class="kv"><span>Policy</span><span>${t.pr} · ${SLA[t.pr]/60}h business</span></div><p style="margin:4px 0 0;font-size:12px;color:var(--mut)">Clock runs in business hours only and pauses on pending or on-hold.</p></div><div><h4>Signals</h4><div class="chips">${f.length?f.map(z=>`<span class="pill ${z[0]}">${z[1]}</span>`).join(''):'<span class="pill ok">No flags</span>'}</div></div><div><h4>Coming next</h4><button class="btn" disabled style="width:100%">Escalate to Jira (Phase 4)</button></div>`}
 function render(){updateQueues();updateBadge();rq();rt();renderReports();$('app').classList.toggle('sel',sel!==null)}
 function toast(m,u){$('tm').textContent=m;undo=u||null;$('tu').style.display=u?'':'none';$('ts').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('ts').classList.remove('on'),u?7000:3500)}
 // The demo compresses the night to seven clock steps, matching the original business clock.
@@ -369,7 +370,7 @@ function nav(v) {
   $('soon').hidden=!roadmap;
   $('ttl').textContent=v==='reports'?'Reporting':v==='widget'?'Embed Widget Simulator':roadmap?roadmap[0]:queueOwner?queueOwner+' inbox':'Unified Inbox';
   if(v==='widget'){widgetProfile();showChatHistory()}
-  if(roadmap)$('soon').innerHTML=`<div class="card"><span class="pill">${roadmap[1]}</span><h2>${roadmap[0]}</h2><p>${roadmap[2]}</p><p style="color:var(--mut)">Planned for the next phase.</p></div>`;
+  if(roadmap)setupUI(v);
 }
 cmds=[['Go to Unified Inbox',()=>enterQueue('')],['Go to Reporting',()=>nav('reports')],...AG.map(a=>['Inbox: '+a,()=>enterQueue(a)]),['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared','Slack','Teams'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],workingAs):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
 function showQueue(channel,view){
@@ -469,7 +470,7 @@ function jumpToTicket(id) {
 }
 function save() {
   try {
-    const raw=JSON.stringify({version:2,tickets:D,clock,after,spd,clockAnchor,resolutionTargets});
+    const raw=JSON.stringify({version:2,tickets:D,clock,after,spd,clockAnchor,resolutionTargets,ai});
     localStorage.setItem(STORAGE_KEY,raw);
     lastSnapshot=raw;
   } catch {
@@ -494,7 +495,7 @@ function restore() {
           (t.x && !(Array.isArray(t.x.a) && Array.isArray(t.x.tr)))) return;
       ids.add(t.id);
     }
-    D=state.tickets;
+    D=state.tickets;applyAI(state.ai);
     lastSnapshot=raw;
     if(Number.isInteger(state.clock)&&state.clock>=540&&state.clock<=1080) clock=state.clock;
     after=Number.isInteger(state.after)?state.after:0;
@@ -506,6 +507,7 @@ function restore() {
   } catch { /* Restricted storage or an incomplete snapshot: use the in-memory seed. */ }
 }
 function resetDemo() {
+ clearInterval(runTimer);applyAI();proposal=null;
   queueOwner='';workingAs='Priya';clockAnchor={at:Date.now(),step:90};resolutionTargets={urgent:null,high:null,normal:null,low:null};$('reportChannel').value='';$('reportHours').value='24';D=seed();spd=1;D.forEach(t=>initializeOps(t));clock=630;after=0;spd=1;chk.clear();q='';chn='all';vw='open';rt.id=null;
   $('se').value='';$('sp').textContent='Clock 1×';$('app').classList.remove('col');
   visitor.selectedIndex=0;form.reset();setChannel('chat');togglePanel(false);widgetProfile();
@@ -566,6 +568,7 @@ form.onsubmit=e=>{
     initializeOps(ticket,true,now);D.unshift(ticket);
   } else onInbound(ticket,c.name);
   ticket.m.push({k:'c',w:c.name,x:body,t:0,at:now,...(channel==='phone'?{consented:true}:{})});
+  if(ticket.m.length===1){const dest=ai.rules[routeTopic(ticket)?.id];if(AG.slice(1).includes(dest)){setOwner(ticket,dest);transition(ticket,'open','Routing rule')}}
   ticket.unread=true;
   save();render();form.reset();if(provider)$('provider').value=provider;setChannel(channel);
   if(channel==='chat') $('inboundText').focus();
@@ -655,6 +658,93 @@ $('ownerSelect').innerHTML+=AG.map(a=>`<option>${a}</option>`).join('');
 $('actorSelect').innerHTML=AG.slice(1).map(a=>`<option>${a}</option>`).join('');
 $('ownerSelect').onchange=e=>enterQueue(e.target.value);
 $('actorSelect').onchange=e=>{workingAs=e.target.value;chk.clear();if(!list().some(t=>t.id===sel))sel=null;render()};
+const topics=[
+ {id:'refund',title:'Refund policy',words:/\b(refunds?|duplicate charge|charged twice)\b/i,text:'For a duplicate charge, support checks both invoice entries. Refunds above $200 require manager approval before processing.',owner:'Mark'},
+ {id:'login',title:'Account access',words:/\b(login|log in|password|sign in|reset link)\b/i,text:'Request a new password reset link from the sign-in page. Use the most recent link and contact support if it has expired.',owner:'Dana'},
+ {id:'invoice',title:'Billing and invoices',words:/\b(invoice[s]?|receipts?|billing)\b/i,text:'Open Billing in workspace settings to download invoices and receipts.',owner:'Mark'},
+ {id:'integration',title:'Integration support',words:/\b(api|webhooks?|integration[s]?|sync)\b/i,text:'Send the request ID and the time of the failed integration request. Support can use those details to trace the failure.',owner:'Luis'}
+];
+function defaults3(){return {context:'Northline provides account, billing and integration support for SaaS teams.',tone:'Friendly',stack:['Email','Shared channels'],threshold:75,guard:'Require human review for payment-card details.',kb:Object.fromEntries(topics.map(x=>[x.id,x.text])),rules:{},snippet:'',published:false}}
+let ai=defaults3(),proposal=null,runTimer=null,studioPage='',draftState=null;
+function applyAI(data){ai=Object.assign(defaults3(),data||{});draftState=null}
+const hasDoc=k=>!!ai.kb[k]?.trim();
+function routeTopic(t){
+ const latest=t.m.filter(m=>m.k==='c').at(-1)?.x||'';
+ return topics.find(x=>x.words.test(latest))||topics.find(x=>x.words.test(t.subj));
+}
+function retrieve(t){
+ const topic=routeTopic(t), found=topic&&hasDoc(topic.id);
+ const confidence=found?(topic.words.test(t.m.filter(m=>m.k==='c').at(-1)?.x||'')?95:80):20;
+ const reason=pii(t)&&ai.guard.trim()?ai.guard:!found?'No matching knowledge source.':confidence<ai.threshold?'Confidence below the configured threshold.':'';
+ const hello=ai.tone==='Concise'?'':(ai.tone==='Formal'?'Hello ':'Hi ')+profile(t).name.split(' ')[0]+', ';
+ return {topic,confidence,reason,text:reason?'':hello+ai.kb[topic.id].trim()};
+}
+function previewDraft(t){
+ const r=retrieve(t);draftState={id:t.id,...r};
+ if(r.reason){
+   if(t.as==='Unassigned')setOwner(t,workingAs);
+   if(t.st==='new')transition(t,'open');
+   const previous=t.ops.events.at(-1);
+   if(previous?.type!=='Human handoff'||previous.reason!==r.reason)audit(t,'Human handoff',{reason:r.reason});
+   save();render();
+ }
+ paintDraft(t);
+}
+function paintDraft(t){
+ const box=$('draftReview');if(!box||draftState?.id!==t.id)return;
+ const r=draftState;box.hidden=false;
+ box.innerHTML=`<b>${r.reason?'Human handoff · '+esc(t.as):'Suggested reply'} · ${r.confidence}% confidence</b> <small>Threshold ${ai.threshold}%</small><p>${esc(r.reason||r.text)}</p>`+
+ (r.reason?'':`<details><summary>Source [1] · ${esc(r.topic.title)}</summary><blockquote>${esc(ai.kb[r.topic.id])}</blockquote></details><button class="btn" id="insertDraft">Insert into reply</button>`);
+}
+const options=(values,value)=>values.map(v=>`<option ${v===value?'selected':''}>${esc(v)}</option>`).join('');
+function ruleEditor(rules){return topics.map(x=>`<label class="rule">When the customer asks about ${esc(x.title.toLowerCase())}, route to <select data-rule="${x.id}">${options(['Manual triage',...AG.slice(1)],rules[x.id]||'Manual triage')}</select></label>`).join('')}
+function guardEditor(cfg){return `<label>Payment-card guardrail · leave blank to disable<input name="guard" maxlength="200" value="${esc(cfg.guard)}"></label><label>Minimum confidence (%)<input name="threshold" type="number" min="1" max="100" required value="${cfg.threshold}"></label>`}
+function setupUI(v){
+ studioPage=v;
+ if(v==='brain'){
+ const covered=topics.filter(x=>hasDoc(x.id));
+ $('soon').innerHTML=`<h1>Knowledge &amp; routing</h1><article><h2>Knowledge coverage · ${Math.round(100*covered.length/topics.length)}%</h2><p>${covered.length} of ${topics.length} support topics covered. ${covered.length===topics.length?'All topics have a source.':'Missing: '+topics.filter(x=>!hasDoc(x.id)).map(x=>x.title).join(', ')}</p></article>`+
+ topics.map(x=>`<article><h3>${x.title}</h3><textarea id="doc-${x.id}" aria-label="${x.title} source">${esc(ai.kb[x.id]||'')}</textarea><button class="btn" data-savekb="${x.id}">Save source</button> ${hasDoc(x.id)?`<button class="btn" data-removekb="${x.id}">Remove ${x.title}</button>`:`<button class="btn" data-restorekb="${x.id}">Restore example</button>`}</article>`).join('')+`<article><h2>Active routing rules</h2>${ruleEditor(ai.rules)}<button class="btn" id="saveRoutes">Save routing rules</button></article>`;return;
+ }
+ const cfg=proposal||ai;
+ $('soon').innerHTML=`<h1>AI Onboarding Studio</h1><p>Configure the local retrieval and template simulator.</p><form id="studioForm"><article><label>Company context<textarea name="context" required maxlength="700">${esc(cfg.context)}</textarea></label><label>Reply tone<select name="tone">${options(['Friendly','Formal','Concise'],cfg.tone)}</select></label><fieldset><legend>Connected stack · simulated</legend>${['Email','Shared channels','CRM','API'].map(x=>`<label class="inline"><input type="checkbox" name="stack" value="${x}" ${cfg.stack.includes(x)?'checked':''}>${x}</label>`).join('')}</fieldset>${guardEditor(cfg)}<button class="btn p">Generate configuration</button><p id="provisionStatus" role="status"></p></article></form><div id="reviewArea"></div>`;
+ if(proposal)reviewUI();else if(ai.published)$('reviewArea').innerHTML=`<article><h2>Published embed snippet</h2><pre>${esc(ai.snippet)}</pre></article>`;
+}
+function diffLine(label,before,after){return `<tr><th>${esc(label)}</th><td>${esc(before||'—')}</td><td>${esc(after||'—')}</td></tr>`}
+function reviewUI(){
+ const d=proposal;
+ $('reviewArea').innerHTML=`<article><h2>Review configuration</h2><table><thead><tr><th>Setting</th><th>Current</th><th>Proposed</th></tr></thead><tbody id="diffRows"></tbody></table><form id="reviewForm"><label>Company context<textarea name="context" required>${esc(d.context)}</textarea></label><label>Reply tone<select name="tone">${options(['Friendly','Formal','Concise'],d.tone)}</select></label>${guardEditor(d)}${ruleEditor(d.rules)}<h3>Embed snippet</h3><pre>${esc(d.snippet)}</pre><button class="btn p">Publish reviewed configuration</button> <button class="btn" type="button" id="discardProposal">Discard</button></form></article>`;
+ const form=$('reviewForm');const refresh=()=>{const f=new FormData(form);d.context=f.get('context').trim();d.tone=f.get('tone');d.guard=f.get('guard').trim();d.threshold=Number(f.get('threshold'));form.querySelectorAll('[data-rule]').forEach(n=>d.rules[n.dataset.rule]=n.value);
+ d.snippet=embedSnippet(d);form.querySelector('pre').textContent=d.snippet;
+ $('diffRows').innerHTML=[['Context',ai.context,d.context],['Tone',ai.tone,d.tone],['Stack',ai.stack.join(', '),d.stack.join(', ')],['Guardrail',ai.guard,d.guard],['Confidence floor',String(ai.threshold),String(d.threshold)],...topics.map(x=>[x.title,ai.rules[x.id]||'Manual triage',d.rules[x.id]])].map(row=>diffLine(...row)).join('')};
+ form.oninput=refresh;refresh();
+}
+function embedSnippet(cfg){
+ const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('embed','1');
+ return '<iframe src="'+url.href+'" title="'+esc(cfg.context.slice(0,80))+'" width="400" height="600" loading="lazy"></iframe>';
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id==='studioForm'){
+ e.preventDefault();const form=e.target,f=new FormData(form);
+ const d={context:f.get('context').trim(),tone:f.get('tone'),threshold:Number(f.get('threshold')),guard:f.get('guard').trim(),stack:f.getAll('stack'),rules:{}};
+ if(!d.context)return;
+ topics.forEach(x=>d.rules[x.id]=x.id==='integration'&&!d.stack.includes('API')?'Manual triage':x.owner);
+ d.snippet=embedSnippet(d);form.querySelector('button').disabled=true;$('reviewArea').innerHTML='';
+ const steps=['Reading company context…','Building routing rules…','Preparing guardrails and embed snippet…'];let i=0;
+ $('provisionStatus').textContent=steps[i++];clearInterval(runTimer);runTimer=setInterval(()=>{if(!form.isConnected){clearInterval(runTimer);return}if(i<steps.length){$('provisionStatus').textContent=steps[i++];return}clearInterval(runTimer);proposal=d;form.querySelector('button').disabled=false;$('provisionStatus').textContent='Ready for review.';reviewUI()},400);
+ }else if(e.target.id==='reviewForm'){e.preventDefault();if(!proposal.context)return;Object.assign(ai,proposal,{published:true});proposal=null;draftState=null;save();setupUI('onboard');toast('Configuration published')}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='makeDraft'){const t=D.find(t=>t.id===sel);if(t)previewDraft(t);return}
+ if(b.id==='insertDraft'){const t=D.find(t=>t.id===sel);if(!t)return;const r=retrieve(t);if(r.reason){previewDraft(t);return}$('rb').value=[$('rb').value.trim(),r.text].filter(Boolean).join('\n\n');$('rb').focus();return}
+ if(b.id==='discardProposal'){proposal=null;setupUI('onboard');return}
+ if(b.id==='saveRoutes'){$('soon').querySelectorAll('[data-rule]').forEach(n=>ai.rules[n.dataset.rule]=n.value);save();toast('Routing rules saved');return}
+ const k=b.dataset.savekb||b.dataset.removekb||b.dataset.restorekb;if(!k)return;
+ ai.kb[k]=b.dataset.savekb?$('doc-'+k).value.trim():b.dataset.restorekb?topics.find(x=>x.id===k).text:'';
+ draftState=null;save();setupUI('brain');toast('Knowledge coverage updated');
+});
+
 setChannel('chat');restore();D.forEach(t=>initializeOps(t));widgetProfile();save();
 $('sp').textContent='Clock '+spd+'×';
 addEventListener('storage',e=>{
@@ -667,4 +757,5 @@ addEventListener('storage',e=>{
 });
 tick();setInterval(tick,1000);pick();render();
 
+if(new URLSearchParams(location.search).get('embed')==='1'){document.body.classList.add('embedOnly');nav('widget');togglePanel(true)}
 </script></body></html>
