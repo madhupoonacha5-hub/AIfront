@@ -66,10 +66,12 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .sb{overflow-y:auto}.sb .nv{flex:none}.col #teamSection{display:none}.teamLabel{font-size:11px;color:#adb3cd;padding:7px 10px 2px}.teamLabel,#teamQueues button{letter-spacing:.02em}#teamQueues button{display:flex;justify-content:space-between;width:100%;padding:4px 12px 4px 27px;color:#d6d8ea;background:none;border:0;font-size:12px;border-radius:5px}#teamQueues button:hover,#teamQueues button[aria-pressed=true]{background:#292d47;color:white}.queueSelect,.reportFilters,#policyInputs{display:flex;gap:10px;flex-wrap:wrap}.queueSelect label,.reportFilters label,#policyInputs label{display:grid;gap:3px;font-size:12px;color:var(--mut)}.queueSelect label{flex:1}.ownerLabel{color:var(--mut);font-size:12px}
 #reports{overflow:auto;padding:clamp(12px,3vw,36px);flex:1;min-width:0}.reporthead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.reporthead h1{margin:0;font-size:clamp(23px,3vw,36px);letter-spacing:-.04em}.reporthead p,#reports article>p,#reports details p{color:var(--mut);font-size:13px}.reportFilters select,#policyInputs input{border:1px solid var(--line);border-radius:6px;padding:6px;background:var(--card);color:var(--ink)}.reportCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.reportCards>div,#reports article,.method{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.chartAxis{font-size:11px;color:var(--mut);margin-top:4px}.reportCards strong{display:block;font-size:28px}.reportCards small{color:var(--mut)}#reports article{margin:12px 0}#reports h2{font-size:17px;margin:0}.tableScroll{overflow:auto;max-height:320px}.tableScroll table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.tableScroll th,.tableScroll td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.tableScroll th{position:sticky;top:0;background:var(--bg)}#reports summary{cursor:pointer;font-weight:600;padding:6px 0}#volumeBars{display:flex;gap:3px;height:85px;border-bottom:1px solid var(--line);margin-top:14px}#volumeBars div{flex:1;display:flex;flex-direction:column;justify-content:end;background:var(--bg)}#volumeBars i,.legend i{display:block;background:#7253bb}#volumeBars i+i,.legend i:first-child{background:#29766b}.legend{display:flex;gap:6px;align-items:center}.legend i{height:9px;width:9px}.legend i:nth-child(2){margin-left:12px}.linkBtn{border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer}#policyInputs{margin:9px 0}#policyInputs input{width:105px}@media(max-width:760px){.reportCards{grid-template-columns:1fr 1fr}.reporthead{align-items:start}}
 #soon{max-width:none;overflow:auto}#soon article{max-width:780px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}#soon label{display:grid;gap:5px;margin:8px 0}#soon label.inline{display:inline-flex;margin-right:14px}#soon textarea,#soon input:not([type=checkbox]),#soon select{padding:7px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--bg)}#soon textarea{width:100%;min-height:60px}#soon table{width:100%;text-align:left}#soon td,#soon th{padding:5px;border-bottom:1px solid var(--line)}#soon pre{white-space:pre-wrap;overflow-wrap:anywhere}#draftReview{max-height:22vh;overflow:auto;padding:8px;background:var(--acs)}.embedOnly .sb,.embedOnly .top,.embedOnly .guides,.embedOnly .storehead,.embedOnly .receipt{display:none}.embedOnly .app,.embedOnly .storebody{display:block}.embedOnly .widgetdock{width:100%}.embedOnly #widget{padding:0}
+.actionBox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:8px}.actionRow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px}.ledgerBar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ledgerGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.ledgerStat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.ledgerStat strong{display:block;font-size:24px}.sim90Bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}.sim90Steps{display:grid;gap:8px;margin-top:12px}.simStep{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.ledgerGrid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div class="app" id="app"><nav class="sb" aria-label="Main"><div class="br"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bf0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="28" height="28" rx="8" fill="url(#g)"/><path d="M14 6l7 15h-4l-3-7-3 7H7z" fill="#fff"/><circle cx="14" cy="21.5" r="1.6" fill="#fff"/></svg><span>AiFront</span></div><div class="tag">Sovereign intelligence at the point of inquiry</div>
-<button class="nv" data-v="onboard"><i>✦</i><span>AI Onboarding Studio</span></button><button class="nv" data-v="inbox" aria-label="Unified Inbox" aria-current="page"><i>▤</i><span>Unified Inbox</span><small id="unread" hidden></small></button><div id="teamSection"><div class="teamLabel">Team inboxes · open</div><div id="teamQueues"></div><button class="nv" id="solvedQueue"><i>✓</i><span>Solved tickets</span></button></div><button class="nv" data-v="reports"><i>▥</i><span>Reporting</span></button><button class="nv" data-v="brain"><i>◈</i><span>Knowledge &amp; Routing</span></button><button class="nv" data-v="widget"><i>◔</i><span>Embed Widget Simulator</span></button><div style="flex:1"></div><button class="nv" id="cl"><i>⇤</i><span>Collapse</span></button></nav>
-<div class="main"><div class="top"><button class="btn bk" id="bk">‹ Back</button><select id="mobileNav" aria-label="Workspace view"><option value="inbox">Unified Inbox</option><option value="reports">Reporting</option><option value="widget">Widget Simulator</option><option value="onboard">Onboarding Studio</option><option value="brain">Knowledge &amp; Routing</option></select><b id="ttl">Unified Inbox</b><span class="sp"></span><span class="pill n" id="clk"></span><button class="btn" id="sp" title="Speed up the business clock">Clock 1×</button><button class="btn" id="resetDemo">Reset demo data</button><button class="btn" id="kb">Command palette ⌘K</button></div>
+<button class="nv" data-v="onboard"><i>✦</i><span>AI Onboarding Studio</span></button><button class="nv" data-v="inbox" aria-label="Unified Inbox" aria-current="page"><i>▤</i><span>Unified Inbox</span><small id="unread" hidden></small></button><div id="teamSection"><div class="teamLabel">Team inboxes · open</div><div id="teamQueues"></div><button class="nv" id="solvedQueue"><i>✓</i><span>Solved tickets</span></button></div><button class="nv" data-v="reports"><i>▥</i><span>Reporting</span></button><button class="nv" data-v="brain"><i>◈</i><span>Knowledge &amp; Routing</span></button><button class="nv" data-v="widget"><i>◔</i><span>Embed Widget Simulator</span></button><button class="nv" data-v="ledger"><i>❖</i><span>Outcome Ledger</span></button><button class="nv" data-v="sim90"><i>◷</i><span>90-Day Replay</span></button><div style="flex:1"></div><button class="nv" id="cl"><i>⇤</i><span>Collapse</span></button></nav>
+<div class="main"><div class="top"><button class="btn bk" id="bk">‹ Back</button><select id="mobileNav" aria-label="Workspace view"><option value="inbox">Unified Inbox</option><option value="reports">Reporting</option><option value="widget">Widget Simulator</option><option value="onboard">Onboarding Studio</option><option value="brain">Knowledge &amp; Routing</option><option value="ledger">Outcome Ledger</option><option value="sim90">90-Day Replay</option></select><b id="ttl">Unified Inbox</b><span class="sp"></span><span class="pill n" id="clk"></span><button class="btn" id="sp" title="Speed up the business clock">Clock 1×</button><button class="btn" id="resetDemo">Reset demo data</button><button class="btn" id="kb">Command palette ⌘K</button></div>
 <div id="inbox" class="wk"><section class="pane q" aria-label="Queue"><div class="qh"><div class="queueSelect"><label>Inbox<select id="ownerSelect"><option value="">All agents</option></select></label><label>Working as<select id="actorSelect"></select></label></div><input id="se" placeholder="Search tickets, customers, tags  ( / )" aria-label="Search"><div class="chips" id="ch"></div><div class="chips" id="vw"></div></div><div class="bulk" id="bu" hidden></div><div class="ql" id="ql"></div></section><section class="pane th" id="th" aria-label="Conversation"></section><aside class="pane dr" id="dr" aria-label="Details"></aside></div>
 <section id="reports" hidden aria-label="Support reporting">
  <header class="reporthead"><div><h1>Support reporting</h1><p id="reportRange"></p></div><div class="reportFilters">
@@ -122,6 +124,8 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
   </div>
   <div class="receipt" aria-live="polite" id="receipt">Choose a customer and open Contact support to start.</div>
 </section>
+<section id="ledger" class="mt" hidden aria-label="Verified Outcome Ledger"></section>
+<section id="sim90" class="mt" hidden aria-label="90-Day Replay"></section>
 <div id="soon" class="mt" hidden></div></div></div>
 <div class="ov" id="ov"><div class="pal"><input id="pi" placeholder="Type a command" aria-label="Command"><div id="pl"></div></div></div><div class="toast" id="ts"><span id="tm"></span><button id="tu">Undo</button></div>
 <script>
@@ -197,14 +201,33 @@ const cnt=v=>{const o=vw;vw=v;const n=list().length;vw=o;return n};$('vw').inner
 $('ql').innerHTML=L.length?L.map(t=>`<div class="row ${t.id===sel?'sel':''}" data-id="${t.id}" tabindex="0"><input type="checkbox" aria-label="Select ticket" ${chk.has(t.id)?'checked':''}><div class="rm"><div class="r1"><b>${esc(profile(t).name)}</b><span class="sla ${slaC(t)}" data-s="${t.id}">${slaT(t)}</span></div><div class="r2">${esc(mask(t.subj))}</div><div class="ownerLabel">#${t.id} · ${esc(t.as)}</div><div class="r3">${t.unread?'<span class="pill">New</span>':''}<span class="pill n">${CI[t.ch]} ${channelName(t)}</span><span class="pill ${t.st==='solved'?'ok':t.st==='new'?'':'n'}">${t.st}</span><span class="dot" style="background:${{urgent:'#c4372c',high:'#e08a00',normal:'#8b5cf6',low:'#9aa0bd'}[t.pr]}" title="${t.pr}"></span>${t.ch==='phone'&&t.x?`<span class="pill n">${esc(t.x.d)} <span class="wv">${[5,9,6,11,4,8].map(h=>`<b style="height:${h}px"></b>`).join('')}</span></span>`:''}${t.sent==='negative'?'<span class="pill bad">negative</span>':''}</div></div></div>`).join(''):'<p style="padding:20px;color:var(--mut)">No tickets match this view.</p>';
 const n=chk.size;$('bu').hidden=!n;$('bu').innerHTML=n?`<b>${n} selected</b><select id="ba" aria-label="Assign"><option value="">Assign…</option>${AG.slice(1).map(a=>`<option>${a}</option>`)}</select><select id="bs" aria-label="Status"><option value="">Status…</option>${STS.map(a=>`<option>${a}</option>`)}</select><button class="btn" id="bc">Clear</button>`:''}
 const MAC={'Refund policy':'Hi {{name}}, refunds under $200 are processed immediately; larger amounts need manager approval, which I have requested. You will hear back within one business day.','Request logs':'Hi {{name}}, could you send the request IDs and a timestamp so we can trace this?','Password reset steps':'Hi {{name}}, I have sent a fresh reset link. It is valid for 30 minutes.','Apology and escalation':'Hi {{name}}, I am sorry for the trouble. I have escalated this and a senior colleague will contact you today.'};
+function renderGovernedActions(t){
+  const actions=t.ops.actions||[];
+  const jira=t.ops.jira||null;
+  const amountMatch=t.m.map(z=>z.x).join(' ').match(/\$(\d+(?:\.\d{1,2})?)/);
+  const refundAmt=amountMatch?Number(amountMatch[1]):(t.k==='refund'?480:120);
+  const needsApproval=t.k==='refund'&&refundAmt>200;
+  return `<div class="actionBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <b>Governed Actions &amp; Jira</b>
+      <span class="pill ${needsApproval?'wa':'ok'}">${needsApproval?'Approval gate > $200':'Standard policy'}</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${t.k==='refund'?`<button class="btn" id="actRefund" data-amt="${refundAmt}">${needsApproval?'Request refund approval ($'+refundAmt+')':'Issue refund ($'+refundAmt+')'}</button>`:''}
+      <button class="btn" id="actJira">${jira?'Open '+esc(jira.key):'Escalate to Jira'}</button>
+    </div>
+    ${jira?`<div class="actionRow"><span><b>${esc(jira.key)}</b> · ${esc(jira.status)} · ${esc(jira.summary)}</span><button class="btn" id="cycleJira">Advance Jira</button></div>`:''}
+    ${actions.length?actions.map(a=>`<div class="actionRow"><span><b>${esc(a.type)}</b> · ${esc(a.detail)}</span><span class="pill ${a.status==='Approved'||a.status==='Executed'?'ok':a.status==='Pending approval'?'wa':'n'}">${esc(a.status)}</span>${a.status==='Pending approval'?`<button class="btn p" data-approve="${a.id}">Approve</button>`:''}</div>`).join(''):'<span style="font-size:12px;color:var(--mut)">No governed actions triggered yet.</span>'}
+  </div>`;
+}
 function rt(){const t=D.find(z=>z.id===sel);const dv=t&&rt.id===sel&&$('rb')?$('rb').value:'';rt.id=sel;if(!t){$('th').innerHTML='<p style="padding:40px;color:var(--mut)">Select a ticket to see the conversation.</p>';$('dr').innerHTML='';return}
 $('th').innerHTML=`<div class="thh"><h2>${esc(mask(t.subj))}</h2><div class="meta"><button class="btn" id="resolveTicket">${t.st==='solved'?'Reopen ticket':'Close ticket'}</button><select id="ts2" aria-label="Status">${STS.map(s=>`<option ${s===t.st?'selected':''}>${s}</option>`)}</select><select id="as" aria-label="Assignee">${AG.map(s=>`<option ${s===t.as?'selected':''}>${s}</option>`)}</select>${t.tags.map(g=>`<button class="pill" data-rt="${esc(g)}" title="Remove tag">${esc(g)} ×</button>`).join('')}<input id="ti" placeholder="+ tag, Enter" aria-label="Add tag" maxlength="24" style="width:110px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px">${pii(t)?'<span class="pill bad">PII masked</span>':''}</div></div>
-<div class="msgs">${t.ch==='phone'&&t.x?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${esc(t.x.d)}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${esc(t.x.s)}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&t.x&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${messageTime(z.at)} · ${when(z.at)}</small>${t.ch==='phone'&&z.k==='c'?'<b>'+ (z.consented?'Consent confirmed':'Consent not recorded')+'</b><br>':''}${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}</div>
+<div class="msgs">${t.ch==='phone'&&t.x?`<div class="call"><b>${CI.phone} Call summary</b> <span class="pill n">${esc(t.x.d)}</span> <span class="pill ${t.x.s==='negative'?'bad':'n'}">${esc(t.x.s)}</span><p style="margin:6px 0">${esc(t.x.sum)}</p><b>Action items</b><ul>${t.x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><b>Transcript</b><div class="tr">${t.x.tr.map(l=>`<p>${esc(l)}</p>`).join('')}</div></div>`:''}${t.m.filter(z=>!(t.ch==='phone'&&t.x&&z.k==='c')).map(z=>`<div class="m ${z.k}"><small>${z.k==='n'?'Internal note · ':''}${esc(z.w)} · ${messageTime(z.at)} · ${when(z.at)}</small>${t.ch==='phone'&&z.k==='c'?'<b>'+ (z.consented?'Consent confirmed':'Consent not recorded')+'</b><br>':''}${esc(mask(z.x)).replace(/\n/g,'<br>')}</div>`).join('')}${renderGovernedActions(t)}</div>
 ${ticketAudit(t)}<details class="history"><summary>Customer timeline · ${esc(profile(t).name)} · ${contactCount(t.customerId)} contacts</summary>${timeline(t.customerId)}</details>
 <div class="cm"><div id="draftReview" hidden></div><button class="btn" id="makeDraft">Draft reply with sources</button><textarea id="rb" placeholder="Reply to customer, or write an internal note" aria-label="Reply"></textarea><div class="ac"><select id="mc" aria-label="Macros"><option value="">Macros…</option>${Object.keys(MAC).map(k=>`<option>${k}</option>`)}</select><span class="sp"></span><button class="btn" id="nt">Add note</button><button class="btn p" id="sd">Send reply</button></div></div>`;
-$('rb').value=dv;const mg=document.querySelector('.msgs');mg.scrollTop=mg.scrollHeight;const f=[];if(t.k==='refund')f.push(['bad','Refund $480 is over your $200 limit']);if(contactCount(t.customerId)>=3)f.push(['wa','Repeat contact ('+contactCount(t.customerId)+')']);if(t.sent==='negative')f.push(['bad','Negative sentiment']);if(atRisk(t))f.push(['bad','SLA at risk']);if(pii(t))f.push(['wa','PII detected, masked']);
-$('dr').innerHTML=`<div><h4>Customer</h4><b>${esc(profile(t).name)}</b><div class="kv"><span>Email</span><span>${esc(profile(t).email)}</span></div><div class="kv"><span>Company</span><span>${esc(profile(t).company)}</span></div><div class="kv"><span>Plan</span><span>${profile(t).plan}</span></div><div class="kv"><span>Location</span><span>${profile(t).city}</span></div><div class="kv"><span>Past contacts</span><span>${contactCount(t.customerId)}</span></div></div><div><h4>SLA</h4><div class="kv"><span>${t.ops.wait?.kind??'Reply SLA'}</span><span class="sla ${slaC(t)}" data-d="${t.id}">${slaT(t)}</span></div><div class="kv"><span>Policy</span><span>${t.pr} · ${SLA[t.pr]/60}h business</span></div><p style="margin:4px 0 0;font-size:12px;color:var(--mut)">Clock runs in business hours only and pauses on pending or on-hold.</p></div><div><h4>Signals</h4><div class="chips">${f.length?f.map(z=>`<span class="pill ${z[0]}">${z[1]}</span>`).join(''):'<span class="pill ok">No flags</span>'}</div></div><div><h4>Coming next</h4><button class="btn" disabled style="width:100%">Escalate to Jira (Phase 4)</button></div>`}
-function render(){updateQueues();updateBadge();rq();rt();renderReports();$('app').classList.toggle('sel',sel!==null)}
+$('rb').value=dv;const mg=document.querySelector('.msgs');mg.scrollTop=mg.scrollHeight;const f=[];if(t.k==='refund')f.push(['bad','Refund $480 is over your $200 limit']);if(contactCount(t.customerId)>=3)f.push(['wa','Repeat contact ('+contactCount(t.customerId)+')']);if(t.sent==='negative')f.push(['bad','Negative sentiment']);if(atRisk(t))f.push(['bad','SLA at risk']);if(pii(t))f.push(['wa','PII detected, masked']);if(t.ops.jira)f.push(['n','Jira '+t.ops.jira.key+' ('+t.ops.jira.status+')']);
+$('dr').innerHTML=`<div><h4>Customer</h4><b>${esc(profile(t).name)}</b><div class="kv"><span>Email</span><span>${esc(profile(t).email)}</span></div><div class="kv"><span>Company</span><span>${esc(profile(t).company)}</span></div><div class="kv"><span>Plan</span><span>${profile(t).plan}</span></div><div class="kv"><span>Location</span><span>${profile(t).city}</span></div><div class="kv"><span>Past contacts</span><span>${contactCount(t.customerId)}</span></div></div><div><h4>SLA</h4><div class="kv"><span>${t.ops.wait?.kind??'Reply SLA'}</span><span class="sla ${slaC(t)}" data-d="${t.id}">${slaT(t)}</span></div><div class="kv"><span>Policy</span><span>${t.pr} · ${SLA[t.pr]/60}h business</span></div><p style="margin:4px 0 0;font-size:12px;color:var(--mut)">Clock runs in business hours only and pauses on pending or on-hold.</p></div><div><h4>Signals</h4><div class="chips">${f.length?f.map(z=>`<span class="pill ${z[0]}">${z[1]}</span>`).join(''):'<span class="pill ok">No flags</span>'}</div></div><div><h4>Governed workflow</h4><button class="btn" id="sideJira" style="width:100%">${t.ops.jira?'Inspect '+esc(t.ops.jira.key):'Escalate to Jira'}</button></div>`}
+function render(){updateQueues();updateBadge();rq();rt();renderReports();renderLedger();renderSim90();$('app').classList.toggle('sel',sel!==null)}
 function toast(m,u){$('tm').textContent=m;undo=u||null;$('tu').style.display=u?'':'none';$('ts').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('ts').classList.remove('on'),u?7000:3500)}
 // The demo compresses the night to seven clock steps, matching the original business clock.
 const workday=540, clockCycle=547;
@@ -221,14 +244,18 @@ function audit(t,type,fields={},actor=workingAs,at=Date.now()) {
   t.ops.events.push({type,at,actor,...fields});
 }
 function initializeOps(t,fresh=false,now=Date.now()) {
-  if(t.ops)return;
+  if(t.ops){
+    if(!Array.isArray(t.ops.events))t.ops.events=[];
+    if(!Array.isArray(t.ops.actions))t.ops.actions=[];
+    return;
+  }
   const inbound=t.m.find(m=>m.k==='c');
   const lastPublic=t.m.filter(m=>m.k==='a'||m.k==='c').at(-1);
   const waiting=fresh || (t.st!=='solved' && lastPublic?.k==='c');
   t.ops={complete:fresh,createdAt:inbound?.at??now,mark:businessMinutes(now),
     active:0,target:fresh?resolutionTargets[t.pr]:null,lastOwner:t.as==='Unassigned'?null:t.as,
     wait:waiting?{kind:t.m.some(m=>m.k==='a')?'Next reply':'First reply',
-      elapsed:fresh?0:Math.max(0,SLA[t.pr]-t.rem),known:fresh,target:SLA[t.pr]}:null,events:[]};
+      elapsed:fresh?0:Math.max(0,SLA[t.pr]-t.rem),known:fresh,target:SLA[t.pr]}:null,events:[],actions:[],jira:null};
   audit(t,'Created',{},profile(t).name,t.ops.createdAt);
   if(!fresh){
     t.m.filter(m=>m.k==='a'||m.k==='n').forEach(m=>audit(t,m.k==='a'?'Public reply':'Internal note',{},m.w,m.at));
@@ -293,7 +320,8 @@ function onInbound(t,actor) {
 }
 function auditText(e) {
   const route=e.from!==undefined?' · '+e.from+' → '+e.to:'';
-  return e.type+route+' · '+e.actor;
+  const extra=e.reason?' ('+e.reason+')':e.detail?' ('+e.detail+')':'';
+  return e.type+route+extra+' · '+e.actor;
 }
 function ticketAudit(t) {
   const rows=t.ops.events.slice().reverse().map(e=>`<li><time>${esc(new Date(e.at).toLocaleString())}</time> ${esc(auditText(e))}</li>`).join('');
@@ -315,7 +343,7 @@ function editTickets(ids,mutate,message) {
     if(!t)continue;
     const before={as:t.as,st:t.st,ops:structuredClone(t.ops)};
     mutate(t);
-    if(t.as!==before.as||t.st!==before.st)changed.push({t,before,len:t.ops.events.length});
+    if(t.as!==before.as||t.st!==before.st||t.ops.events.length!==before.ops.events.length)changed.push({t,before,len:t.ops.events.length});
   }
   if(!changed.length)return;
   if(!list().some(t=>t.id===sel))sel=null;
@@ -342,6 +370,45 @@ function setAs(ids,a) {
     if(t.st==='new'&&a!=='Unassigned')transition(t,'open');
   },'Moved to '+a+' inbox');
 }
+function triggerRefundAction(t,amt){
+  const needsApproval=amt>200;
+  const status=needsApproval?'Pending approval':'Executed';
+  const act={id:'act_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),type:'Refund $'+amt,detail:needsApproval?'Manager sign-off required (> $200 policy)':'Auto-approved under $200 policy',status,at:Date.now()};
+  t.ops.actions.unshift(act);
+  if(needsApproval)transition(t,'on-hold');
+  audit(t,needsApproval?'Approval requested':'Refund issued',{detail:'$'+amt+' ('+status+')'});
+  t.m.push({k:'n',w:workingAs,x:needsApproval?`Governed action queued: Refund $${amt} awaiting approval (ticket set to on-hold).`:`Governed action executed: Refund $${amt} processed under policy.`,t:0,at:Date.now()});
+  save();render();
+  toast(needsApproval?`Refund $${amt} queued for approval`:`Refund $${amt} issued`);
+}
+function approveAction(t,actId){
+  const act=t.ops.actions.find(a=>a.id===actId);
+  if(!act||act.status!=='Pending approval')return;
+  act.status='Approved';
+  audit(t,'Action approved',{detail:act.type});
+  t.m.push({k:'n',w:workingAs,x:`Approved governed action: ${act.type}.`,t:0,at:Date.now()});
+  if(t.st==='on-hold')transition(t,'open');
+  save();render();
+  toast(`${act.type} approved`);
+}
+function escalateJira(t){
+  if(!t.ops.jira){
+    const num=100+((t.id*7)%899);
+    t.ops.jira={key:'SUP-'+num,status:'In Triage',summary:t.subj};
+    transition(t,'on-hold');
+    audit(t,'Escalated to Jira',{detail:t.ops.jira.key+' · '+t.subj});
+    t.m.push({k:'n',w:workingAs,x:`Escalated to Jira ${t.ops.jira.key} (${t.ops.jira.status}). Ticket paused on-hold.`,t:0,at:Date.now()});
+    save();render();
+    toast(`Escalated to ${t.ops.jira.key}`);
+  }else{
+    const flow=['In Triage','In Progress','Fix Verified'];
+    const idx=flow.indexOf(t.ops.jira.status);
+    t.ops.jira.status=flow[(idx+1)%flow.length];
+    audit(t,'Jira updated',{detail:t.ops.jira.key+' → '+t.ops.jira.status});
+    save();render();
+    toast(`${t.ops.jira.key} status: ${t.ops.jira.status}`);
+  }
+}
 document.addEventListener('click',e=>{const b=e.target.closest('button,.row,input');if(!b)return;
 if(b.id==='solvedQueue'){enterQueue('','solved')}else if(b.id==='resolveTicket'){setSt([sel],D.find(t=>t.id===sel).st==='solved'?'open':'solved')}else if(b.dataset.owner!==undefined){enterQueue(b.dataset.owner)}else if(b.dataset.c){chn=b.dataset.c;chk.clear();if(!list().some(t=>t.id===sel))sel=null;render()}else if(b.dataset.w){vw=b.dataset.w;chk.clear();if(!list().some(t=>t.id===sel))sel=null;render()}
 else if(b.classList.contains('row')||(b.type==='checkbox'&&b.closest('.row'))){const r=b.closest('.row'),id=+r.dataset.id;if(b.type==='checkbox'){b.checked?chk.add(id):chk.delete(id);rq();return}openTicket(id)}
@@ -353,6 +420,9 @@ else if(b.dataset.rt!==undefined){const t=D.find(z=>z.id===sel);t.tags=t.tags.fi
 else if(b.id==='tu'&&undo){undo();undo=null;$('ts').classList.remove('on')}
 else if(b.id==='sp'){clockAnchor={at:Date.now(),step:clockStep()};spd=spd===1?10:spd===10?60:1;b.textContent='Clock '+spd+'×';save()}
 else if(b.id==='cl'||b.id==='kb'){b.id==='cl'?$('app').classList.toggle('col'):pal(1)}
+else if(b.id==='actRefund'){const t=D.find(z=>z.id===sel);if(t)triggerRefundAction(t,Number(b.dataset.amt||480))}
+else if(b.dataset.approve){const t=D.find(z=>z.id===sel);if(t)approveAction(t,b.dataset.approve)}
+else if(b.id==='actJira'||b.id==='cycleJira'||b.id==='sideJira'){const t=D.find(z=>z.id===sel);if(t)escalateJira(t)}
 else if(b.dataset.v==='inbox')enterQueue('');else if(b.dataset.v)nav(b.dataset.v)});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ts2')setSt([sel],v);else if(i==='as')setAs([sel],v);else if(i==='ba'&&v){const a=[...chk];chk.clear();setAs(a,v)}else if(i==='bs'&&v){const a=[...chk];chk.clear();setSt(a,v)}else if(i==='mc'&&v){const t=D.find(z=>z.id===sel);$('rb').value=MAC[v].replace('{{name}}',profile(t).name.split(' ')[0]);e.target.value=''}});
 $('se').oninput=e=>{q=e.target.value;rq()};
@@ -365,14 +435,17 @@ function nav(v) {
   });
   $('inbox').hidden=v!=='inbox';
   $('widget').hidden=v!=='widget';$('reports').hidden=v!=='reports';
+  $('ledger').hidden=v!=='ledger';$('sim90').hidden=v!=='sim90';
   if(v==='reports'){$('policyStatus').textContent='';populatePolicy();renderReports()}
+  if(v==='ledger')renderLedger();
+  if(v==='sim90')renderSim90();
   const roadmap=SOON[v];
   $('soon').hidden=!roadmap;
-  $('ttl').textContent=v==='reports'?'Reporting':v==='widget'?'Embed Widget Simulator':roadmap?roadmap[0]:queueOwner?queueOwner+' inbox':'Unified Inbox';
+  $('ttl').textContent=v==='reports'?'Reporting':v==='widget'?'Embed Widget Simulator':v==='ledger'?'Verified Outcome Ledger':v==='sim90'?'90-Day Replay':roadmap?roadmap[0]:queueOwner?queueOwner+' inbox':'Unified Inbox';
   if(v==='widget'){widgetProfile();showChatHistory()}
   if(roadmap)setupUI(v);
 }
-cmds=[['Go to Unified Inbox',()=>enterQueue('')],['Go to Reporting',()=>nav('reports')],...AG.map(a=>['Inbox: '+a,()=>enterQueue(a)]),['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared','Slack','Teams'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],workingAs):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
+cmds=[['Go to Unified Inbox',()=>enterQueue('')],['Go to Reporting',()=>nav('reports')],['Go to Verified Outcome Ledger',()=>nav('ledger')],['Go to 90-Day Replay',()=>nav('sim90')],...AG.map(a=>['Inbox: '+a,()=>enterQueue(a)]),['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared','Slack','Teams'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],workingAs):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
 function showQueue(channel,view){
  queueOwner='';nav('inbox');chn=channel;vw=view;chk.clear();
  const visible=list();sel=innerWidth>760&&visible.some(t=>t.id===sel)?sel:null;
@@ -470,7 +543,7 @@ function jumpToTicket(id) {
 }
 function save() {
   try {
-    const raw=JSON.stringify({version:2,tickets:D,clock,after,spd,clockAnchor,resolutionTargets,ai});
+    const raw=JSON.stringify({version:2,tickets:D,clock,after,spd,clockAnchor,resolutionTargets,ai,sim90Day});
     localStorage.setItem(STORAGE_KEY,raw);
     lastSnapshot=raw;
   } catch {
@@ -496,6 +569,7 @@ function restore() {
       ids.add(t.id);
     }
     D=state.tickets;applyAI(state.ai);
+    if(Number.isInteger(state.sim90Day)&&state.sim90Day>=0&&state.sim90Day<=90)sim90Day=state.sim90Day;
     lastSnapshot=raw;
     if(Number.isInteger(state.clock)&&state.clock>=540&&state.clock<=1080) clock=state.clock;
     after=Number.isInteger(state.after)?state.after:0;
@@ -507,8 +581,8 @@ function restore() {
   } catch { /* Restricted storage or an incomplete snapshot: use the in-memory seed. */ }
 }
 function resetDemo() {
- clearInterval(runTimer);applyAI();proposal=null;
-  queueOwner='';workingAs='Priya';clockAnchor={at:Date.now(),step:90};resolutionTargets={urgent:null,high:null,normal:null,low:null};$('reportChannel').value='';$('reportHours').value='24';D=seed();spd=1;D.forEach(t=>initializeOps(t));clock=630;after=0;spd=1;chk.clear();q='';chn='all';vw='open';rt.id=null;
+  clearInterval(runTimer);applyAI();proposal=null;sim90Day=0;
+  queueOwner='';workingAs='Priya';clockAnchor={at:Date.now(),step:90};resolutionTargets={urgent:null,high:null,normal:null,low:null};$('reportChannel').value='';$('reportHours').value='24';D=seed();spd=1;D.forEach(t=>initializeOps(t));clock=630;after=0;chk.clear();q='';chn='all';vw='open';rt.id=null;
   $('se').value='';$('sp').textContent='Clock 1×';$('app').classList.remove('col');
   visitor.selectedIndex=0;form.reset();setChannel('chat');togglePanel(false);widgetProfile();
   nav('inbox');pick();render();save();
@@ -559,7 +633,6 @@ form.onsubmit=e=>{
   if(channel==='phone'&&!$('voiceConsent').checked) return;
   const customerId=visitor.value,c=profiles.get(customerId),provider=channel==='shared'?$('provider').value:'';
   const now=Date.now();
-  // Chat and shared channels continue the open conversation for this identity and provider.
   let ticket=(channel==='chat'||channel==='shared')&&D.find(t=>t.widget&&t.customerId===customerId&&t.ch===channel&&(t.provider||'')===provider);
   if(!ticket){
     ticket={id:D.reduce((max,t)=>Math.max(max,t.id),999)+1,customerId,ch:channel,provider,
@@ -745,13 +818,89 @@ document.addEventListener('click',e=>{
  draftState=null;save();setupUI('brain');toast('Knowledge coverage updated');
 });
 
+function renderLedger(){
+  if($('ledger').hidden)return;
+  const rows=[];
+  for(const t of D){
+    for(const e of t.ops.events){
+      if(['Refund issued','Approval requested','Action approved','Escalated to Jira','Jira updated','Public reply','Human handoff'].includes(e.type)){
+        const verified=e.type==='Refund issued'||e.type==='Action approved'||e.type==='Jira updated'||e.type==='Public reply';
+        rows.push({ticket:t.id,customer:profile(t).name,company:profile(t).company,channel:channelName(t),event:e.type,detail:e.detail||e.reason||e.metric||auditText(e),actor:e.actor,at:e.at,verified});
+      }
+    }
+  }
+  rows.sort((a,b)=>b.at-a.at);
+  const verifiedCount=rows.filter(r=>r.verified).length;
+  const handoffCount=rows.filter(r=>r.event==='Human handoff'||r.event==='Approval requested').length;
+  const jiraCount=rows.filter(r=>r.event.includes('Jira')).length;
+  $('ledger').innerHTML=`<h1>Verified Outcome Ledger</h1><p>Auditable record of governed actions, escalations, handoffs, and verified resolutions across active threads.</p>
+  <div class="ledgerGrid">
+    <div class="ledgerStat"><span>Ledger entries</span><strong>${rows.length}</strong><small>All tracked outcomes</small></div>
+    <div class="ledgerStat"><span>Verified outcomes</span><strong>${verifiedCount}</strong><small>Completed actions &amp; replies</small></div>
+    <div class="ledgerStat"><span>Human handoffs / gates</span><strong>${handoffCount}</strong><small>Guardrail &amp; approval stops</small></div>
+    <div class="ledgerStat"><span>Jira escalations</span><strong>${jiraCount}</strong><small>Engineering handoffs</small></div>
+  </div>
+  <article><h2>Outcome log</h2><div class="tableScroll">${table(['Time','Ticket','Customer','Channel','Outcome','Details','Actor','Status'],rows.map(r=>[esc(new Date(r.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})),`<button class="linkBtn" data-ticket="${r.ticket}">#${r.ticket}</button>`,esc(r.customer),esc(r.channel),esc(r.event),esc(r.detail),esc(r.actor),r.verified?'<span class="pill ok">Verified</span>':'<span class="pill wa">Review / Escalated</span>']))}</div></article>`;
+}
+
+let sim90Day=0;
+const SIM_MILESTONES=[
+  {day:1,title:'Day 1 · Workspace launch',detail:'Unified Inbox live across chat, email, phone, and shared channels with business-hours SLA timers.',metric:'0 → 36 seeded tickets'},
+  {day:15,title:'Day 15 · AI Onboarding & Routing',detail:'Company context, tone, PII card guardrails, and topic routing rules active across queues.',metric:'75% confidence floor'},
+  {day:45,title:'Day 45 · Governed Actions & Jira',detail:'Refunds over $200 require approval gate; engineering bugs escalate to Jira with SLA pause.',metric:'100% audited actions'},
+  {day:90,title:'Day 90 · Mature Sovereign Operations',detail:'Full outcome ledger verification, cross-channel customer timelines, and executive SLA reporting.',metric:'90-day benchmark complete'}
+];
+function advanceSim90(targetDay){
+  sim90Day=Math.max(0,Math.min(90,targetDay));
+  const newTicketId=D.reduce((m,t)=>Math.max(m,t.id),999)+1;
+  if(sim90Day>=15 && !D.some(t=>t.sim90==='d15')){
+    const c=CU[3];
+    const t={id:newTicketId,customerId:c.id,ch:'email',provider:'',subj:'Day 15 replay: webhook retry surge on /v2/events',pr:'high',rem:SLA.high,st:'open',as:'Luis',tags:['api','webhook','replay-90d'],sent:'neutral',widget:false,sim90:'d15',m:[{k:'c',w:c.name,x:'Webhook retries spiked during peak load; please verify delivery.',t:0,at:Date.now()}]};
+    initializeOps(t,true);audit(t,'Public reply',{metric:'First reply',minutes:28,target:SLA.high},'Luis');D.unshift(t);
+  }
+  if(sim90Day>=45 && !D.some(t=>t.sim90==='d45')){
+    const c=CU[0];
+    const t={id:D.reduce((m,t)=>Math.max(m,t.id),999)+1,customerId:c.id,ch:'email',provider:'',subj:'Day 45 replay: annual plan duplicate billing adjustment ($480)',pr:'urgent',rem:SLA.urgent,st:'on-hold',as:'Mark',tags:['billing','refund','replay-90d'],sent:'negative',widget:false,sim90:'d45',m:[{k:'c',w:c.name,x:'Requesting $480 duplicate charge adjustment after renewal.',t:0,at:Date.now()}]};
+    initializeOps(t,true);t.ops.actions.push({id:'act_sim45',type:'Refund $480',detail:'Approved by leadership in Day 45 replay',status:'Approved',at:Date.now()});t.ops.jira={key:'SUP-405',status:'In Progress',summary:t.subj};audit(t,'Action approved',{detail:'Refund $480'},'Mark');D.unshift(t);
+  }
+  if(sim90Day>=90 && !D.some(t=>t.sim90==='d90')){
+    const c=CU[8];
+    const t={id:D.reduce((m,t)=>Math.max(m,t.id),999)+1,customerId:c.id,ch:'chat',provider:'',subj:'Day 90 replay: SAML SSO rollout verified for 250 seats',pr:'normal',rem:SLA.normal,st:'solved',as:'Dana',tags:['sso','verified','replay-90d'],sent:'neutral',widget:false,sim90:'d90',m:[{k:'c',w:c.name,x:'SSO is live for all 250 seats.',t:0,at:Date.now()},{k:'a',w:'Dana',x:'Confirmed SAML assertions and closed ticket.',t:0,at:Date.now()}]};
+    initializeOps(t,true);t.ops.complete=true;t.ops.active=64;t.ops.target=240;audit(t,'Closed',{from:'open',to:'solved',active:64,target:240,unanswered:null,unansweredOverdue:false},'Dana');D.unshift(t);
+  }
+  save();render();
+}
+function renderSim90(){
+  if($('sim90').hidden)return;
+  const pct=Math.round((sim90Day/90)*100);
+  $('sim90').innerHTML=`<h1>90-Day Replay</h1><p>Step through a simulated 90-day rollout of AiFront and inspect milestones, generated tickets, and SLA readiness.</p>
+  <div class="sim90Bar">
+    <button class="btn" id="simDay0">Day 0</button>
+    <button class="btn" id="simDay15">Jump to Day 15</button>
+    <button class="btn" id="simDay45">Jump to Day 45</button>
+    <button class="btn p" id="simDay90">Jump to Day 90</button>
+    <span class="pill ok">Day ${sim90Day} / 90 (${pct}%)</span>
+  </div>
+  <article><h2>Rollout milestones</h2><div class="sim90Steps">${SIM_MILESTONES.map(m=>{
+    const reached=sim90Day>=m.day;
+    return `<div class="simStep"><div><b>${esc(m.title)}</b><p style="margin:2px 0;color:var(--mut);font-size:13px">${esc(m.detail)}</p></div><div style="display:flex;gap:8px;align-items:center"><span class="pill n">${esc(m.metric)}</span><span class="pill ${reached?'ok':'n'}">${reached?'Reached':'Upcoming'}</span></div></div>`;
+  }).join('')}</div></article>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='simDay0')advanceSim90(0);
+  else if(b.id==='simDay15')advanceSim90(15);
+  else if(b.id==='simDay45')advanceSim90(45);
+  else if(b.id==='simDay90')advanceSim90(90);
+});
+
 setChannel('chat');restore();D.forEach(t=>initializeOps(t));widgetProfile();save();
 $('sp').textContent='Clock '+spd+'×';
 addEventListener('storage',e=>{
   if(e.key!==STORAGE_KEY || !e.newValue || e.newValue===lastSnapshot)return;
   restore();
   if(sel!==null && !list().some(t=>t.id===sel))sel=null;
-  $('sp').textContent='Clock '+spd+'×';updateQueues();updateBadge();rq();renderReports();
+  $('sp').textContent='Clock '+spd+'×';updateQueues();updateBadge();rq();renderReports();renderLedger();renderSim90();
   if(!$('inbox').hidden)rt();
   if(!$('widget').hidden){widgetProfile();showChatHistory()}
 });
