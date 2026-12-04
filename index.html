@@ -433,7 +433,7 @@ else if(b.id==='actRefund'){const item=D.find(z=>z.id===sel);if(item)triggerRefu
 else if(b.id==='actResetLink'){const item=D.find(z=>z.id===sel);if(item)triggerResetLinkAction(item)}
 else if(b.dataset.approve){const item=D.find(z=>z.id===sel);if(item)approveAction(item,b.dataset.approve)}
 else if(b.id==='actJira'||b.id==='cycleJira'||b.id==='sideJira'){const item=D.find(z=>z.id===sel);if(item)escalateJira(item)}
-else if(b.dataset.v==='inbox')enterQueue('');else if(b.dataset.v)nav(b.dataset.v)});
+else if(b.dataset.v==='inbox'){if(sel!==null&&D.some(t=>t.id===sel)){nav('inbox');render()}else enterQueue('')}else if(b.dataset.v)nav(b.dataset.v)});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ts2')setSt([sel],v);else if(i==='as')setAs([sel],v);else if(i==='ba'&&v){const a=[...chk];chk.clear();setAs(a,v)}else if(i==='bs'&&v){const a=[...chk];chk.clear();setSt(a,v)}else if(i==='mc'&&v){const item=D.find(z=>z.id===sel);$('rb').value=MAC[v].replace('{{name}}',profile(item).name.split(' ')[0]);e.target.value=''}});
 $('se').oninput=e=>{q=e.target.value;rq()};
 const SOON={onboard:['AI Onboarding Studio','Phase 3','Describe your company once and let AI generate routing rules, guardrails and an embed snippet.'],brain:['Knowledge & Routing','Phase 3','Knowledge sources, plain-English routing rules and guardrail tests.']};
