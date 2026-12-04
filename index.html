@@ -433,7 +433,7 @@ else if(b.id==='actRefund'){const item=D.find(z=>z.id===sel);if(item)triggerRefu
 else if(b.id==='actResetLink'){const item=D.find(z=>z.id===sel);if(item)triggerResetLinkAction(item)}
 else if(b.dataset.approve){const item=D.find(z=>z.id===sel);if(item)approveAction(item,b.dataset.approve)}
 else if(b.id==='actJira'||b.id==='cycleJira'||b.id==='sideJira'){const item=D.find(z=>z.id===sel);if(item)escalateJira(item)}
-else if(b.dataset.v==='inbox'){if(sel!==null&&D.some(t=>t.id===sel)){nav('inbox');render()}else enterQueue('')}else if(b.dataset.v)nav(b.dataset.v)});
+else if(b.dataset.v)nav(b.dataset.v)});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ts2')setSt([sel],v);else if(i==='as')setAs([sel],v);else if(i==='ba'&&v){const a=[...chk];chk.clear();setAs(a,v)}else if(i==='bs'&&v){const a=[...chk];chk.clear();setSt(a,v)}else if(i==='mc'&&v){const item=D.find(z=>z.id===sel);$('rb').value=MAC[v].replace('{{name}}',profile(item).name.split(' ')[0]);e.target.value=''}});
 $('se').oninput=e=>{q=e.target.value;rq()};
 const SOON={onboard:['AI Onboarding Studio','Phase 3','Describe your company once and let AI generate routing rules, guardrails and an embed snippet.'],brain:['Knowledge & Routing','Phase 3','Knowledge sources, plain-English routing rules and guardrail tests.']};
@@ -454,8 +454,9 @@ function nav(v) {
   $('ttl').textContent=v==='reports'?'Reporting':v==='widget'?'Embed Widget Simulator':v==='ledger'?'Verified Outcome Ledger':v==='sim90'?'90-Day Replay':roadmap?roadmap[0]:queueOwner?queueOwner+' inbox':'Unified Inbox';
   if(v==='widget'){widgetProfile();showChatHistory()}
   if(roadmap)setupUI(v);
+  if(v==='inbox') render();
 }
-cmds=[['Go to Unified Inbox',()=>enterQueue('')],['Go to Reporting',()=>nav('reports')],['Go to Verified Outcome Ledger',()=>nav('ledger')],['Go to 90-Day Replay',()=>nav('sim90')],...AG.map(a=>['Inbox: '+a,()=>enterQueue(a)]),['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared','Slack','Teams'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],workingAs):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
+cmds=[['Go to Unified Inbox',()=>nav('inbox')],['Go to Reporting',()=>nav('reports')],['Go to Verified Outcome Ledger',()=>nav('ledger')],['Go to 90-Day Replay',()=>nav('sim90')],...AG.map(a=>['Inbox: '+a,()=>enterQueue(a)]),['Go to AI Onboarding Studio',()=>nav('onboard')],['Go to Knowledge & Routing',()=>nav('brain')],['Go to Widget Simulator',()=>nav('widget')],...['all','chat','email','phone','shared','Slack','Teams'].map(c=>['Filter: '+(c==='all'?'all channels':c),()=>showQueue(c,vw)]),...VIEWS.map(([key,label])=>['View: '+label.toLowerCase(),()=>showQueue(chn,key)]),['Set selected to solved',()=>sel?setSt([sel],'solved'):toast('Select a ticket first')],['Set selected to pending',()=>sel?setSt([sel],'pending'):toast('Select a ticket first')],['Assign selected to me',()=>sel?setAs([sel],workingAs):toast('Select a ticket first')],['Toggle sidebar',()=>$('app').classList.toggle('col')],['Reset demo data',resetDemo]];
 function showQueue(channel,view){
  queueOwner='';nav('inbox');chn=channel;vw=view;chk.clear();
  const visible=list();sel=innerWidth>760&&visible.some(item=>item.id===sel)?sel:null;
