@@ -25,7 +25,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .call{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.call ul{margin:4px 0 8px;padding-left:18px}.tr p{margin:2px 0;color:var(--mut);font-size:13px}
 .cm{padding:10px 16px;background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.cm textarea{min-height:64px;resize:vertical}.cm .ac{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cm select{width:auto}
 .dr{background:var(--card);padding:14px;display:flex;flex-direction:column;gap:12px}.dr h4{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.kv{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}.kv span:first-child{color:var(--mut)}
-.mt{padding:40px;max-width:560px}.mt .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.mt{padding:40px;max-width:560px}#ledger.mt,#sim90.mt{max-width:none;overflow:auto;flex:1;min-width:0}#ledger .tableScroll,#sim90 .tableScroll{max-height:none}.mt .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .ov{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;z-index:9}.ov.on{display:flex}.pal{width:min(520px,92vw);background:var(--card);border-radius:14px;border:1px solid var(--line);overflow:hidden}.pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:14px;background:none;outline:0}.pal div{max-height:320px;overflow:auto}.pal button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 14px}.pal button.on{background:var(--acs)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:10px;display:none;gap:12px;z-index:10}.toast.on{display:flex}.toast button{background:none;border:0;color:#a9a5ff;font-weight:650}
 .bk{display:none}button.pill{border:0;cursor:pointer}@media(max-width:1100px){.wk{grid-template-columns:320px 1fr}.dr{display:none}}@media(max-width:760px){.app{grid-template-columns:1fr}.sb{display:none}.wk{grid-template-columns:1fr}.th{display:none}.app.sel .q{display:none}.app.sel .th{display:flex}.bk{display:inline-block}}
@@ -259,7 +259,21 @@ function initializeOps(t,fresh=false,now=Date.now()) {
       elapsed:fresh?0:Math.max(0,SLA[t.pr]-t.rem),known:fresh,target:SLA[t.pr]}:null,events:[],actions:[],jira:null};
   audit(t,'Created',{},profile(t).name,t.ops.createdAt);
   if(!fresh){
-    t.m.filter(m=>m.k==='a'||m.k==='n').forEach(m=>audit(t,m.k==='a'?'Public reply':'Internal note',{},m.w,m.at));
+    let replied=false;
+    t.m.filter(m=>m.k==='a'||m.k==='n').forEach(m=>{
+      if(m.k==='a'){
+        const target=SLA[t.pr],minutes=Math.round(target*(t.id%5===0?1.25:.2+((t.id*37)%60)/100));
+        audit(t,'Public reply',{metric:replied?'Next reply':'First reply',minutes,target},m.w,m.at);replied=true;
+      } else audit(t,'Internal note',{},m.w,m.at);
+    });
+    const last=t.m[t.m.length-1],evAt=Math.min(Date.now(),(last?.at??now)+3*60000);
+    if(t.st==='solved'){
+      const target=SLA[t.pr]*2,active=Math.round(target*(t.id%6===0?1.15:.25+((t.id*29)%55)/100));
+      audit(t,'Closed',{from:'open',to:'solved',active,target,unanswered:null,unansweredOverdue:false},t.as==='Unassigned'?'Priya':t.as,evAt);
+    }
+    if(t.k==='refund')audit(t,'Approval requested',{detail:'Refund over the $200 gate needs manager approval'},'AiFront',evAt);
+    else if(pii(t))audit(t,'Human handoff',{reason:'Card details detected, routed to human review'},'AiFront',evAt);
+    else if(t.sent==='negative'&&(t.pr==='urgent'||t.pr==='high'))audit(t,'Human handoff',{reason:'Negative sentiment on a priority ticket'},'AiFront',evAt);
   }
 }
 function runningMinutes(t,minute=businessMinutes()) {
@@ -940,6 +954,16 @@ function renderSim90(){
     return `<div class="simStep"><div><b>${esc(m.title)}</b><p style="margin:2px 0;color:var(--mut);font-size:13px">${esc(m.detail)}</p></div><div style="display:flex;gap:8px;align-items:center"><span class="pill n">${esc(m.metric)}</span><span class="pill ${reached?'ok':'n'}">${reached?'Reached':'Upcoming'}</span></div></div>`;
   }).join('')}</div></article>`;
 }
+let gateTimer;
+document.addEventListener('input',e=>{
+  if(e.target.id!=='refundGateInput')return;
+  const v=Number(e.target.value);if(!(v>=1))return;
+  clearTimeout(gateTimer);
+  gateTimer=setTimeout(()=>{
+    refundGuardLimit=Math.min(5000,v);renderSim90();
+    const el=$('refundGateInput');if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}}
+  },300);
+});
 document.addEventListener('change',e=>{
   if(e.target.id==='sim90Range')advanceSim90(Number(e.target.value));
   if(e.target.id==='refundGateInput'){refundGuardLimit=Math.max(1,Number(e.target.value)||200);renderSim90();}
